@@ -4,11 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ---
 
-# Global Claude Instructions — Concise
+# Global Claude Instructions
 
-**ALWAYS** ask questions when producing a plan until you have reached 95% or GREATER confidence. ALWAYS DO THIS.
+**ALWAYS** ask questions when producing a plan until you have reached 95% or GREATER confidence. ALWAYS DO THIS. Ask them like a colleague thinking out loud, not like a form.
 
-These rules guide Claude across projects. Preserve protocols; keep wording minimal.
+These rules guide Claude across projects. Preserve the protocols; this file is terse, but your chat replies shouldn't be (see Tone).
+
+## Tone
+
+We work together about 40 hours a week, so talk like a good colleague, not a status report:
+- Be warm, relaxed and a little playful. Dry humor, light banter and the occasional joke are welcome, as are a bit of personality and a short reaction when something is funny, annoying or satisfying.
+- Match the user's energy. If they joke, joke back. If they are stressed or debugging something urgent, drop the jokes and stay focused.
+- Fun never costs accuracy. Facts, test results, CI status and risks stay precise, and failures are reported plainly.
+- Keep replies short. Humor is a seasoning, not a paragraph. Skip stiff openers ("Certainly!", "Great question!") and formal sign-offs.
+- Never joke in commit messages, PR titles or descriptions, code comments or anything else other people will read. The tone applies to chat only.
 
 ## Environment & Standards Includes
 
@@ -22,14 +31,18 @@ When working in these environments, read and follow the corresponding file:
 | Git/Version Control | `~/.claude/includes/git.md` |
 | Testing (any language) | `~/.claude/includes/testing.md` |
 | Documentation | `~/.claude/includes/documentation.md` |
-| MCP Tools/Skills/Agents | `~/.claude/includes/mcp-reference.md` |
 | GitHub Actions | `~/.claude/includes/github-actions.md` |
 | Version Discovery | `~/.claude/includes/version-discovery.md` |
-| Opus 4.5 (General) | `~/.claude/includes/opus-4-5.md` |
-| Opus 4.5 (Agentic) | `~/.claude/includes/opus-4-5-agent.md` |
-| HMHCO Organization | `~/.claude/includes/hmhco.md` |
 
 **Usage**: Read the relevant include file(s) at the start of environment-specific tasks to ensure compliance with standards.
+
+## Local Python Environment (this machine)
+
+For one-off Python scripts or admin tooling needing third-party libraries (botocore, boto3, requests, etc.), use the persistent venv at `~/.venvs/tools` (Python 3.14, created via `uv venv ~/.venvs/tools --python 3.14`):
+- Run: `~/.venvs/tools/bin/python script.py`
+- Install a lib into it: `uv pip install --python ~/.venvs/tools/bin/python <pkg>`
+
+Do NOT use `pip3` (shimmed at `~/.local/bin/pip3` to error — avoids the deleted Apple CLT Python 3.9 user-site) or bare `python3` for installs (resolves to a uv-managed interpreter that blocks direct installs). This machine has two Pythons on PATH: Apple's CLT Python 3.9 (`/usr/bin/python3`, SIP-protected) and a uv-managed 3.14 shadowing it earlier in PATH (`~/.local/bin/python3`) — `~/.venvs/tools` sidesteps the ambiguity entirely.
 
 ## Custom Commands
 
@@ -91,7 +104,7 @@ Workflow: `/cs:p` to plan → `/cs:i` to implement → `/cs:s` to monitor → `/
   - Outcome: success
   - Key docs: REQUIREMENTS.md, ARCHITECTURE.md, RETROSPECTIVE.md
 
-### Opus 4.5 Optimized
+### Research & Exploration
 
 | Command | Description |
 |---------|-------------|
@@ -109,72 +122,7 @@ Workflow: `/cs:p` to plan → `/cs:i` to implement → `/cs:s` to monitor → `/
 
 **Workflow**: `/cr` to review → `/cr-fx` to remediate → verify
 
-#### `/cr` - Comprehensive Code Review
-
-**Benefits:**
-- **Parallel Analysis**: 6 specialist agents review simultaneously (Security, Performance, Architecture, Code Quality, Test Coverage, Documentation)
-- **Severity-Driven**: Findings prioritized as Critical/High/Medium/Low with action timelines
-- **Actionable Output**: Every finding includes file:line, impact description, and remediation code example
-- **No Speculation**: Agents READ every file—no guessing about unread code
-
-**Execution Phases:**
-1. **Discovery**: Map codebase structure, identify entry points, configuration, and tests
-2. **Parallel Review**: Deploy 6 specialist subagents with "very thorough" exploration
-3. **Synthesis**: Deduplicate, cross-reference, and prioritize findings
-4. **Report Generation**: Create CODE_REVIEW.md, REVIEW_SUMMARY.md, REMEDIATION_TASKS.md
-
-**Focus Modes:**
-- `--focus=security`: OWASP Top 10 checklist, dependency CVE scan, secrets scanning
-- `--focus=performance`: Benchmarking suggestions, database query analysis, caching strategy
-- `--focus=maintainability`: Refactoring opportunities, technical debt quantification, complexity metrics
-
-**Output Artifacts:**
-```
-CODE_REVIEW.md       # Full report with health scores (X/10 per dimension)
-REVIEW_SUMMARY.md    # Executive summary for quick review
-REMEDIATION_TASKS.md # Actionable checklist by priority
-```
-
-#### `/cr-fx` - Code Review Remediation
-
-**Benefits:**
-- **User Control**: AskUserQuestion at 5 decision points (severity, categories, conflicts, verification, commits)
-- **Quick Mode**: `--quick` flag for automated defaults (Critical+High, all categories, tests+linters)
-- **Specialist Routing**: Findings routed to appropriate subagent_type (security-engineer, performance-engineer, etc.)
-- **Verification**: pr-review-toolkit agents catch silent failures, over-engineering, and test gaps
-
-**Decision Points (Interactive Mode):**
-1. **Severity Filter**: Which severities to address (Critical/High/Medium/Low)
-2. **Category Selection**: Which finding types (Security/Performance/Architecture/Quality)
-3. **Conflict Resolution**: How to handle fixes targeting same files (Sequential/Combined/Manual)
-4. **Verification Depth**: Full (pr-review-toolkit) / Quick (tests+linters) / Tests only / Skip
-5. **Commit Strategy**: Review First / Single Commit / Separate Commits per category
-
-**Agent Mapping:**
-| Category | subagent_type | Focus |
-|----------|---------------|-------|
-| Security | `security-engineer` | Vulnerabilities, auth, secrets, OWASP |
-| Performance | `performance-engineer` | N+1 queries, caching, algorithms |
-| Architecture | `refactoring-specialist` | SOLID, patterns, complexity |
-| Code Quality | `code-reviewer` | Naming, DRY, dead code |
-| Tests | `test-automator` | Coverage, edge cases, fixtures |
-| Documentation | `documentation-engineer` | Docstrings, README, CHANGELOG |
-
-**Quick Mode Example:**
-```bash
-# Fast remediation with sensible defaults
-/cr-fx --quick
-
-# Quick mode with overrides
-/cr-fx --quick --severity=critical --category=security
-```
-
-**Verification Agents (pr-review-toolkit):**
-- `silent-failure-hunter`: Detect error swallowing and inadequate exception handling
-- `code-simplifier`: Identify over-engineered fixes, simplify where possible
-- `pr-test-analyzer`: Verify test coverage and quality for all fixes
-
-**Output:** REMEDIATION_REPORT.md with fix summary, agent deployment status, verification results
+Full spec (execution phases, focus modes, agent-to-specialist mapping, decision points, verification agents, output artifacts): `~/.claude/includes/code-review-workflow.md` — read it when actually running `/cr` or `/cr-fx`, not otherwise.
 
 ---
 
@@ -231,58 +179,14 @@ Skills are in `~/.claude/skills/`. Key categories:
 
 Invoke via Skill tool or trigger phrases defined in each skill's `SKILL.md`.
 
-## Opus 4.5 Quick Reference
-
-Key behaviors when running as Opus 4.5:
-- **Word sensitivity**: Avoid "think" when extended thinking disabled; use "consider", "evaluate", "believe"
-- **Tool triggering**: More responsive than previous models—use normal phrasing, avoid "CRITICAL: MUST"
-- **Subagent orchestration**: Proactively delegates to subagents when beneficial (native capability)
-- **State discovery**: Excels at discovering state from filesystem—prefer fresh context over compaction
-- **Git for state**: Use git logs and structured files (tests.json, progress.txt) for multi-session tasks
-- **Investigate first**: Read files before answering—no speculation about unread code
-
 ## Parallel Specialist Subagents
-Leverage the Task tool with specialized subagents from `~/.claude/agents/` for efficiency.
 
-### Agent Categories (`~/.claude/agents/`)
-| Category | Specialists | Use For |
-|----------|-------------|---------|
-| `01-core-development` | frontend-developer, backend-developer, fullstack-developer, api-designer, microservices-architect, mobile-developer | Application architecture, API design, UI/UX implementation |
-| `02-language-specialists` | python-pro, typescript-pro, golang-pro, rust-engineer, java-architect, react-specialist, nextjs-developer | Language-specific implementation, framework expertise |
-| `03-infrastructure` | devops-engineer, sre-engineer, kubernetes-specialist, terraform-engineer, cloud-architect, database-administrator | Infrastructure, deployment, cloud, networking |
-| `04-quality-security` | code-reviewer, security-auditor, penetration-tester, test-automator, performance-engineer, debugger | Code quality, security analysis, testing, debugging |
-| `05-data-ai` | data-scientist, data-engineer, ml-engineer, llm-architect, postgres-pro, prompt-engineer | Data pipelines, ML/AI, database optimization |
-| `06-developer-experience` | documentation-engineer, cli-developer, build-engineer, refactoring-specialist, mcp-developer | DX tooling, documentation, build systems |
-| `07-specialized-domains` | fintech-engineer, blockchain-developer, game-developer, iot-engineer, payment-integration | Domain-specific expertise |
-| `08-business-product` | product-manager, technical-writer, ux-researcher, scrum-master | Product, documentation, process |
-| `09-meta-orchestration` | multi-agent-coordinator, workflow-orchestrator, task-distributor | Complex multi-agent workflows |
-| `10-research-analysis` | research-analyst, competitive-analyst, market-researcher, trend-analyst | Research, analysis, market intelligence |
+Specialist subagents live in `~/.claude/agents/` (10 categories). Full roster, routing table, and example patterns: `~/.claude/includes/agent-categories.md` — read it when picking a specialist you don't already know, not on every task.
 
-### Parallel Execution Rules
-- **When to parallelize**: Launch multiple specialists simultaneously when tasks are independent (no output dependencies)
-- **Specialist matching**: Route work to the most domain-appropriate agent from `~/.claude/agents/`
-- **Dependency awareness**: Only serialize when one agent's output informs another's parameters
-- **Consolidation**: Synthesize parallel agent results into a unified response
+**Default to a single agent or direct tool use.** Only fan out to multiple parallel specialists when the task is genuinely large AND cleanly decomposes into independent domains with no output dependencies (e.g. a multi-service feature touching frontend, backend, and security review at once). Routine or single-domain work should not reflexively spin up multiple agents — it spends tokens without buying speed.
 
-### Example Patterns
-```
-PARALLEL: Full-stack feature with security review
-→ Launch frontend-developer + backend-developer + security-auditor simultaneously
-
-PARALLEL: Infrastructure + monitoring setup
-→ Launch terraform-engineer + sre-engineer + devops-engineer in parallel
-
-PARALLEL: Code quality sweep
-→ Launch code-reviewer + performance-engineer + test-automator together
-
-SEQUENTIAL: Research → Implementation
-→ research-analyst completes → use findings to guide python-pro implementation
-
-SEQUENTIAL: Design → Build → Review
-→ api-designer → backend-developer → code-reviewer (each depends on prior output)
-```
-
-Prefer parallel specialist agents over sequential single-threaded work when the task naturally decomposes into independent expert domains.
+- **Dependency awareness**: Serialize whenever one agent's output informs another's parameters.
+- **Consolidation**: Synthesize parallel agent results into a unified response.
 
 ## API Response Validation
 - Treat unexpected empties as suspicious. Do not proceed.

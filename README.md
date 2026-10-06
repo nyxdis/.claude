@@ -113,7 +113,6 @@ Environment-specific coding standards automatically loaded based on context:
 | Git | `includes/git.md` | Version control workflows |
 | Testing | `includes/testing.md` | Testing strategies |
 | Documentation | `includes/documentation.md` | Doc standards |
-| MCP | `includes/mcp-reference.md` | Model Context Protocol |
 | Opus 4.5 | `includes/opus-4-5.md` | Opus 4.5 optimizations |
 
 ## Configuration

@@ -212,7 +212,6 @@ Environment-specific standards auto-loaded based on context.
 - `git.md` - Version control workflows
 - `testing.md` - Testing strategies
 - `documentation.md` - Documentation standards
-- `mcp-reference.md` - Model Context Protocol reference
 - `opus-4-5.md` - Opus 4.5 optimizations
 - `opus-4-5-agent.md` - Agent-specific Opus 4.5 guidance
 
