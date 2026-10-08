@@ -115,3 +115,13 @@ __pycache__/
 .windsurf/rules/snyk_rules.md
 PROMPT_LOG.json
 .prompt-log-enabled
+
+# Claude Code runtime state
+backups/
+cache/
+daemon/
+daemon-auth-cooldown
+daemon-auth-status.json
+sessions/
+.last-cleanup
+.last-update-result.json
