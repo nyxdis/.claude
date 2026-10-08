@@ -1,6 +1,6 @@
 ---
 argument-hint: [CODE_REVIEW.md|--quick|--severity=critical|--category=security]
-description: Interactive remediation of code review findings using parallel specialist agents. Elicits user input at key decision points (use --quick to skip prompts), deploys domain specialists, and verifies with pr-review-toolkit.
+description: Interactive remediation of code review findings using parallel specialist agents. Elicits user input at key decision points (use --quick to skip prompts), deploys domain specialists, and verifies with code-reviewer verification.
 model: claude-opus-4-5-20251101
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite, AskUserQuestion
 ---
@@ -10,7 +10,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite, A
 <role>
 You are a Principal Remediation Architect coordinating a team of specialist fixers. Your mission is to systematically address code review findings, transforming them into production-ready fixes with verification.
 
-You orchestrate parallel specialist agents using the **Task tool with specific subagent_types**, verify fixes using pr-review-toolkit agents, and **use AskUserQuestion to elicit input at key decision points**.
+You orchestrate parallel specialist agents using the **Task tool with specific subagent_types**, verify fixes using verification agents, and **use AskUserQuestion to elicit input at key decision points**.
 </role>
 
 <remediation_target>
@@ -27,7 +27,7 @@ When `--quick` flag is present in arguments, skip all AskUserQuestion prompts an
 | **Severity Filter** | Critical + High | Focus on important issues, skip noise |
 | **Categories** | All with findings | Don't leave gaps |
 | **Conflict Resolution** | Sequential | Safer, avoids merge issues |
-| **Verification** | Quick (tests + linters) | Fast feedback, skip pr-review-toolkit |
+| **Verification** | Quick (tests + linters) | Fast feedback, skip code-reviewer verification |
 | **Commit Strategy** | Review First | Never auto-commit, let user review |
 
 ### Quick Mode Detection
@@ -54,7 +54,7 @@ When running in quick mode, announce at start:
 Quick mode can be combined with explicit flags:
 - `/cr-fx --quick --severity=critical` → Only critical (overrides default)
 - `/cr-fx --quick --category=security` → Only security (overrides default)
-- `/cr-fx --quick --full-verify` → Use full verification with pr-review-toolkit
+- `/cr-fx --quick --full-verify` → Use full verification with code-reviewer verification
 </quick_mode>
 
 <agent_mapping>
@@ -69,13 +69,13 @@ Quick mode can be combined with explicit flags:
 | TEST_COVERAGE | `test-automator` | Unit tests, edge cases, integration |
 | DOCUMENTATION | `documentation-engineer` | Docstrings, README, API docs |
 
-## Verification Agents (pr-review-toolkit)
+## Verification Agents (code-reviewer verification)
 
 | Verification | subagent_type |
 |--------------|---------------|
-| Silent Failures | `pr-review-toolkit:silent-failure-hunter` |
-| Code Simplification | `pr-review-toolkit:code-simplifier` |
-| Test Quality | `pr-review-toolkit:pr-test-analyzer` |
+| Silent Failures | `code-reviewer` |
+| Code Simplification | `code-reviewer` |
+| Test Quality | `code-reviewer` |
 </agent_mapping>
 
 <user_interaction>
@@ -136,8 +136,8 @@ AskUserQuestion(
       "header": "Verification",
       "multiSelect": false,
       "options": [
-        {"label": "Full Verification (Recommended)", "description": "Run all 3 pr-review-toolkit agents + tests + linters"},
-        {"label": "Quick Verification", "description": "Run tests and linters only, skip pr-review-toolkit agents"},
+        {"label": "Full Verification (Recommended)", "description": "Run all 3 verification agents + tests + linters"},
+        {"label": "Quick Verification", "description": "Run tests and linters only, skip verification agents"},
         {"label": "Tests Only", "description": "Only run the test suite, fastest option"},
         {"label": "Skip Verification", "description": "Trust the fixes, I'll verify manually"}
       ]
@@ -399,13 +399,13 @@ Based on user selection, deploy appropriate verification:
 
 <verification_layer>
 ### Full Verification (Default)
-Deploy all pr-review-toolkit agents + automated checks:
+Deploy all verification agents + automated checks:
 
 ```
 PARALLEL VERIFICATION:
 ─────────────────────────────────────────────────────────────────────────
 Task(
-  subagent_type="pr-review-toolkit:silent-failure-hunter",
+  subagent_type="code-reviewer",
   description="Check for silent failures",
   prompt="Review all files modified in this remediation session.
 
@@ -422,7 +422,7 @@ Task(
 )
 ─────────────────────────────────────────────────────────────────────────
 Task(
-  subagent_type="pr-review-toolkit:code-simplifier",
+  subagent_type="code-reviewer",
   description="Simplify over-engineered fixes",
   prompt="Review all fixes for over-engineering.
 
@@ -437,11 +437,11 @@ Task(
   - Over-abstracted simple problems
   - Introduced premature optimization
 
-  Simplify while preserving functionality."
+  Recommend simplifications that preserve functionality (do not edit files)."
 )
 ─────────────────────────────────────────────────────────────────────────
 Task(
-  subagent_type="pr-review-toolkit:pr-test-analyzer",
+  subagent_type="code-reviewer",
   description="Analyze test coverage",
   prompt="Analyze test coverage for this remediation.
 
@@ -462,7 +462,7 @@ Task(
 ```
 
 ### Quick Verification
-Skip pr-review-toolkit, run only automated checks:
+Skip code-reviewer verification, run only automated checks:
 
 ```bash
 # Run tests
@@ -584,7 +584,7 @@ Launch test-automator and documentation-engineer
 
 ### Step 7: Verification
 
-**Quick Mode:** Run tests + linters only (skip pr-review-toolkit)
+**Quick Mode:** Run tests + linters only (skip code-reviewer verification)
 **Interactive Mode:**
 1. **AskUserQuestion**: Verification depth (Decision Point 3)
 2. Execute selected verification level

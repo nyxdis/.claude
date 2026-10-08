@@ -9,30 +9,9 @@ Leverage specialized agents from `~/.claude/agents/` for version control work:
 | `code-reviewer` | 04-quality-security | PR reviews, code quality, best practices |
 | `devops-engineer` | 03-infrastructure | CI/CD pipelines, Git hooks, automation |
 
-## Git Worktree Workflow (Preferred)
+## Git Worktrees
 
-**IMPORTANT**: For any multi-branch work, feature development, or parallel task handling, **always use the `worktree-manager` skill**. This is the ONLY approved method for managing git worktrees.
-
-### When to Use worktree-manager
-- Working on a feature while needing to hotfix another branch
-- Reviewing PRs while continuing development
-- Running tests on one branch while coding on another
-- Any scenario involving multiple branches
-- Spinning up parallel Claude Code agents
-
-### Invoking the Skill
-**Always use `worktree-manager`** for ALL worktree operations:
-- Creating new worktrees: "spin up worktree for feature/X"
-- Checking status: "show worktree status"
-- Managing existing worktrees: "show all worktrees"
-- Cleaning up: "clean up merged worktrees"
-- Launching agents: "launch agent in worktree X"
-
-**DO NOT** use raw `git worktree` commands directly. The `worktree-manager` skill provides:
-- Global registry tracking across all projects
-- Port allocation for parallel services
-- Agent launching in terminal windows
-- Proper cleanup with port release
+For multi-branch or parallel work, use plain `git worktree` (`git worktree add ../<name> -b <branch>`, `git worktree remove`) or the Desktop app's built-in worktrees. Always verify `pwd` before writing files so edits land in the worktree, not the source checkout.
 
 ## Conventional Commits
 
@@ -153,7 +132,7 @@ docs/PROJ-102-api-documentation
 
 ### Workflow
 ```bash
-# Create feature branch (use worktree-manager skill for parallel work)
+# Create feature branch
 git checkout -b feature/PROJ-123-new-feature
 
 # Make commits (can be messy during development)

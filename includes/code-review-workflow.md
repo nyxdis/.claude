@@ -34,13 +34,13 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 - **User Control**: AskUserQuestion at 5 decision points (severity, categories, conflicts, verification, commits)
 - **Quick Mode**: `--quick` flag for automated defaults (Critical+High, all categories, tests+linters)
 - **Specialist Routing**: Findings routed to appropriate subagent_type (security-engineer, performance-engineer, etc.)
-- **Verification**: pr-review-toolkit agents catch silent failures, over-engineering, and test gaps
+- **Verification**: code-reviewer verification passes catch silent failures, over-engineering, and test gaps
 
 **Decision Points (Interactive Mode):**
 1. **Severity Filter**: Which severities to address (Critical/High/Medium/Low)
 2. **Category Selection**: Which finding types (Security/Performance/Architecture/Quality)
 3. **Conflict Resolution**: How to handle fixes targeting same files (Sequential/Combined/Manual)
-4. **Verification Depth**: Full (pr-review-toolkit) / Quick (tests+linters) / Tests only / Skip
+4. **Verification Depth**: Full (code-reviewer passes) / Quick (tests+linters) / Tests only / Skip
 5. **Commit Strategy**: Review First / Single Commit / Separate Commits per category
 
 **Agent Mapping:**
@@ -62,7 +62,7 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 /cr-fx --quick --severity=critical --category=security
 ```
 
-**Verification Agents (pr-review-toolkit):**
+**Verification Agents (all `code-reviewer`, different prompts):**
 - `silent-failure-hunter`: Detect error swallowing and inadequate exception handling
 - `code-simplifier`: Identify over-engineered fixes, simplify where possible
 - `pr-test-analyzer`: Verify test coverage and quality for all fixes
