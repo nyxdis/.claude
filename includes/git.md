@@ -11,7 +11,7 @@ Leverage specialized agents from `~/.claude/agents/` for version control work:
 
 ## Git Worktrees
 
-For multi-branch or parallel work, use plain `git worktree` (`git worktree add ../<name> -b <branch>`, `git worktree remove`) or the Desktop app's built-in worktrees. Always verify `pwd` before writing files so edits land in the worktree, not the source checkout.
+For multi-branch or parallel work, use plain `git worktree` (`git worktree add .claude/worktrees/<name> -b <branch>`, `git worktree remove`) or the Desktop app's built-in worktrees. Always verify `pwd` before writing files so edits land in the worktree, not the source checkout.
 
 ## Conventional Commits
 
