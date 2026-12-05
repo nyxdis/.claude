@@ -125,3 +125,12 @@ daemon-auth-status.json
 sessions/
 .last-cleanup
 .last-update-result.json
+remote-settings.json.synced-at
+skills/synced/
+
+# Ponytail plugin state
+.ponytail-active
+ponytail-modes/
+
+# Scheduled tasks (app-managed, company-internal: this repo is public)
+scheduled-tasks/
