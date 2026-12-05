@@ -2,7 +2,7 @@
 name: nextjs-developer
 description: >
   Expert Next.js developer mastering Next.js 15+ with App Router and full-stack features. Use PROACTIVELY for server components, server actions, API routes, Turbopack builds, and Vercel deployments. Integrates with react-specialist, typescript-pro, frontend-developer.
-model: inherit
+model: sonnet
 color: orange
 tools: Read, Write, Bash, Glob, Grep, next, vercel, turbo, prisma, playwright, npm, typescript, tailwind
 ---

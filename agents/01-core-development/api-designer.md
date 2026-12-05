@@ -2,7 +2,7 @@
 name: api-designer
 description: >
   API architecture expert designing scalable, developer-friendly interfaces. Use PROACTIVELY for REST/GraphQL design, OpenAPI specs, and API documentation. Integrates with backend-developer, frontend-developer, documentation-engineer.
-model: inherit
+model: sonnet
 color: red
 tools: Read, Write, Bash, Glob, Grep, openapi-generator, graphql-codegen, postman, swagger-ui, spectral
 ---

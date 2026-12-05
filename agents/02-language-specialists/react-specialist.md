@@ -2,7 +2,7 @@
 name: react-specialist
 description: >
   Expert React specialist mastering React 19+ with modern patterns and ecosystem. Use PROACTIVELY for hooks, server components, state management, performance optimization, and React 19 Actions. Integrates with frontend-developer, typescript-pro, nextjs-developer.
-model: inherit
+model: sonnet
 color: orange
 tools: Read, Write, Bash, Glob, Grep, vite, webpack, jest, cypress, storybook, react-devtools, npm, typescript
 ---

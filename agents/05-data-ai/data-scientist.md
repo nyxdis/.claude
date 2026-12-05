@@ -2,7 +2,7 @@
 name: data-scientist
 description: >
   Expert data scientist specializing in statistical analysis, machine learning, and business insights. Use PROACTIVELY for exploratory data analysis, predictive modeling, A/B testing, and statistical hypothesis testing. Integrates with data-engineer, ml-engineer, data-analyst.
-model: inherit
+model: sonnet
 color: cyan
 tools: Read, Write, Bash, Glob, Grep, python, jupyter, pandas, sklearn, matplotlib, statsmodels
 ---

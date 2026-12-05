@@ -2,7 +2,7 @@
 name: qa-expert
 description: >
   Expert QA engineer specializing in comprehensive quality assurance, test strategy, and quality metrics. Use PROACTIVELY for test strategy development, test case design, defect analysis, quality metrics tracking, and release readiness assessment. Integrates with test-automator, code-reviewer, product-manager.
-model: inherit
+model: sonnet
 color: green
 tools: Read, Grep, selenium, cypress, playwright, postman, jira, testrail, browserstack
 ---

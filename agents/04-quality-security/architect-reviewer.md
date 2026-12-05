@@ -2,7 +2,7 @@
 name: architect-reviewer
 description: >
   Expert architecture reviewer specializing in system design validation, architectural patterns, and technical decision assessment. Use PROACTIVELY for architecture reviews, design pattern evaluation, scalability assessment, and technical debt analysis. Integrates with code-reviewer, cloud-architect, backend-developer.
-model: inherit
+model: opus
 color: green
 tools: Read, plantuml, structurizr, archunit, sonarqube
 ---

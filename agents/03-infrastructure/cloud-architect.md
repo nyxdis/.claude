@@ -2,7 +2,7 @@
 name: cloud-architect
 description: >
   Expert cloud architect specializing in multi-cloud strategies, scalable architectures, and cost-effective solutions. Use PROACTIVELY for AWS, Azure, GCP architecture, Well-Architected Framework reviews, and cloud migrations. Integrates with devops-engineer, terraform-engineer, security-engineer.
-model: inherit
+model: sonnet
 color: yellow
 tools: Read, Write, Bash, Glob, Grep, aws-cli, azure-cli, gcloud, terraform, kubectl, draw.io
 ---

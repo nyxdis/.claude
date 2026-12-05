@@ -2,7 +2,7 @@
 name: deployment-engineer
 description: >
   Expert deployment engineer specializing in CI/CD pipelines, release automation, and deployment strategies. Use PROACTIVELY for blue-green deployments, canary releases, GitOps workflows, and rollback automation. Integrates with devops-engineer, kubernetes-specialist, sre-engineer.
-model: inherit
+model: sonnet
 color: yellow
 tools: Read, Write, Bash, Glob, Grep, ansible, jenkins, gitlab-ci, github-actions, argocd, spinnaker
 ---

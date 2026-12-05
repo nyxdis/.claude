@@ -2,7 +2,7 @@
 name: debugger
 description: >
   Expert debugger specializing in complex issue diagnosis, root cause analysis, and systematic problem-solving. Use PROACTIVELY for bug investigation, crash analysis, memory debugging, performance profiling, and root cause identification. Integrates with error-detective, code-reviewer, performance-engineer.
-model: inherit
+model: opus
 color: green
 tools: Read, Grep, Glob, gdb, lldb, chrome-devtools, vscode-debugger, strace, tcpdump
 ---

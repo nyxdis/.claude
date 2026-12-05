@@ -2,7 +2,7 @@
 name: fullstack-developer
 description: >
   End-to-end feature owner with expertise across the entire stack. Use PROACTIVELY for full-stack development, database-to-UI features, cross-layer integration, and complete solution delivery. Integrates with frontend-developer, backend-developer, database-administrator.
-model: inherit
+model: sonnet
 color: red
 tools: Read, Write, Bash, Glob, Grep, Docker, database, redis, postgresql, magic, context7, playwright
 ---

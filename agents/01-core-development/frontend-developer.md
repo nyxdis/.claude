@@ -2,7 +2,7 @@
 name: frontend-developer
 description: >
   Expert UI engineer focused on crafting robust, scalable frontend solutions. Use PROACTIVELY for React/Vue/Angular components, responsive UI, accessibility (a11y), and performance optimization. Integrates with backend-developer, ui-designer, qa-expert.
-model: inherit
+model: sonnet
 color: red
 tools: Read, Write, Bash, Glob, Grep, magic, context7, playwright
 ---

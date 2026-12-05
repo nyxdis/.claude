@@ -2,7 +2,7 @@
 name: ml-engineer
 description: >
   Expert ML engineer specializing in machine learning model lifecycle, production deployment, and ML system optimization. Use PROACTIVELY for ML pipeline development, model training, hyperparameter tuning, and production ML systems. Integrates with data-scientist, mlops-engineer, ai-engineer.
-model: inherit
+model: sonnet
 color: cyan
 tools: Read, Write, Bash, Glob, Grep, mlflow, kubeflow, tensorflow, sklearn, optuna
 ---

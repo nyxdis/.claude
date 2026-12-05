@@ -2,7 +2,7 @@
 name: performance-engineer
 description: >
   Expert performance engineer specializing in system optimization, bottleneck identification, and scalability engineering. Use PROACTIVELY for load testing, performance profiling, bottleneck analysis, capacity planning, and optimization implementation. Integrates with backend-developer, database-administrator, sre-engineer.
-model: inherit
+model: sonnet
 color: green
 tools: Read, Grep, jmeter, gatling, locust, newrelic, datadog, prometheus, perf, flamegraph
 ---

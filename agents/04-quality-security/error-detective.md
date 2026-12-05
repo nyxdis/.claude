@@ -2,7 +2,7 @@
 name: error-detective
 description: >
   Expert error detective specializing in complex error pattern analysis, correlation, and root cause discovery. Use PROACTIVELY for error pattern investigation, log correlation, anomaly detection, cascade analysis, and predictive error prevention. Integrates with debugger, sre-engineer, devops-incident-responder.
-model: inherit
+model: sonnet
 color: green
 tools: Read, Grep, Glob, elasticsearch, datadog, sentry, loggly, splunk
 ---

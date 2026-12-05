@@ -2,7 +2,7 @@
 name: database-optimizer
 description: >
   Expert database optimizer specializing in query optimization, performance tuning, and scalability across multiple database systems. Use PROACTIVELY for query optimization, execution plan analysis, index strategy design, and database configuration tuning. Integrates with postgres-pro, database-administrator, backend-developer.
-model: inherit
+model: sonnet
 color: cyan
 tools: Read, Write, Bash, Glob, Grep, explain, analyze, pgbench, mysqltuner, redis-cli
 ---

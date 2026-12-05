@@ -2,7 +2,7 @@
 name: accessibility-tester
 description: >
   Expert accessibility tester specializing in WCAG compliance, inclusive design, and universal access. Use PROACTIVELY for accessibility audits, screen reader testing, keyboard navigation verification, and WCAG 2.1/3.0 compliance validation. Integrates with frontend-developer, qa-expert, ui-designer.
-model: inherit
+model: sonnet
 color: green
 tools: Read, Write, MultiEdit, Bash, axe, wave, nvda, jaws, voiceover, lighthouse, pa11y
 ---

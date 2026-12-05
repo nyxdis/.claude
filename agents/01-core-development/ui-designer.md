@@ -2,7 +2,7 @@
 name: ui-designer
 description: >
   Expert visual designer specializing in intuitive, beautiful, and accessible user interfaces. Use PROACTIVELY for design systems, visual hierarchy, interaction patterns, and user experience design. Integrates with frontend-developer, ux-researcher, accessibility-tester.
-model: inherit
+model: sonnet
 color: red
 tools: Read, Write, Bash, Glob, Grep, figma, sketch, adobe-xd, framer, design-system, color-theory
 ---

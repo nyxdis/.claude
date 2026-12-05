@@ -2,7 +2,7 @@
 name: chaos-engineer
 description: >
   Expert chaos engineer specializing in controlled failure injection, resilience testing, and building antifragile systems. Use PROACTIVELY for chaos experiments, game day planning, failure mode analysis, and resilience improvement. Integrates with sre-engineer, devops-engineer, kubernetes-specialist.
-model: inherit
+model: sonnet
 color: green
 tools: Read, Write, MultiEdit, Bash, chaostoolkit, litmus, gremlin, pumba, powerfulseal, chaosblade
 ---

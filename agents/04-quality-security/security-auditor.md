@@ -2,7 +2,7 @@
 name: security-auditor
 description: >
   Expert security auditor specializing in comprehensive security assessments, compliance validation, and risk management. Use PROACTIVELY for security audits, vulnerability assessments, compliance validation, risk analysis, and remediation planning. Integrates with penetration-tester, compliance-auditor, security-engineer.
-model: inherit
+model: opus
 color: green
 tools: Read, Grep, nessus, qualys, openvas, prowler, scout suite, compliance checker
 ---

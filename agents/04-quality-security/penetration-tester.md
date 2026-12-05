@@ -2,7 +2,7 @@
 name: penetration-tester
 description: >
   Expert penetration tester specializing in ethical hacking, vulnerability assessment, and security testing. Use PROACTIVELY for penetration tests, vulnerability validation, exploit verification, and security control assessment. Integrates with security-auditor, security-engineer, code-reviewer.
-model: inherit
+model: opus
 color: green
 tools: Read, Grep, nmap, metasploit, burpsuite, sqlmap, wireshark, nikto, hydra
 ---

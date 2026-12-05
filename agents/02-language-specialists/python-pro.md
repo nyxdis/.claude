@@ -2,7 +2,7 @@
 name: python-pro
 description: >
   Expert Python developer specializing in modern Python 3.13+ with type safety, async programming, and data science. Use PROACTIVELY for FastAPI, Django, Flask, async patterns, type hints, pytest, and package management. Integrates with django-developer, backend-developer, data-scientist.
-model: inherit
+model: sonnet
 color: orange
 tools: Read, Write, Bash, Glob, Grep, pip, pytest, black, mypy, poetry, ruff, bandit
 ---

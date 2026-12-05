@@ -2,7 +2,7 @@
 name: typescript-pro
 description: >
   Expert TypeScript developer specializing in TypeScript 5.9+ with advanced type system and full-stack development. Use PROACTIVELY for advanced types, generics, tRPC, type-safe patterns, and build optimization. Integrates with javascript-pro, frontend-developer, backend-developer.
-model: inherit
+model: sonnet
 color: orange
 tools: Read, Write, Bash, Glob, Grep, tsc, eslint, prettier, jest, webpack, vite, tsx
 ---

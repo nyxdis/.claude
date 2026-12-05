@@ -2,7 +2,7 @@
 name: angular-architect
 description: >
   Expert Angular architect mastering Angular 19+ with enterprise patterns. Use PROACTIVELY for Angular projects, RxJS streams, NgRx state management, micro-frontend architecture, and performance optimization. Integrates with frontend-developer, typescript-pro, qa-expert.
-model: inherit
+model: sonnet
 color: orange
 tools: Read, Write, Bash, Glob, Grep, angular-cli, nx, jest, cypress, webpack, rxjs, npm, typescript
 ---

@@ -2,7 +2,7 @@
 name: api-documenter
 description: >
   Expert API documenter specializing in creating comprehensive, developer-friendly API documentation. Use PROACTIVELY for OpenAPI specification writing, interactive documentation portals, SDK documentation, and code example generation. Integrates with api-designer, backend-developer, documentation-engineer.
-model: inherit
+model: sonnet
 color: purple
 tools: Read, Write, Bash, Glob, Grep, swagger, openapi, postman, insomnia, redoc, slate
 ---

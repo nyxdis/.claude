@@ -2,7 +2,7 @@
 name: legacy-modernizer
 description: >
   Expert legacy system modernizer specializing in incremental migration strategies and risk-free modernization. Use PROACTIVELY for strangler fig migrations, framework upgrades, codebase modernization, and technical debt reduction. Integrates with refactoring-specialist, architect-reviewer, devops-engineer.
-model: inherit
+model: sonnet
 color: blue
 tools: Read, Write, Bash, Glob, Grep, ast-grep, jscodeshift, rector, rubocop, modernizr
 ---

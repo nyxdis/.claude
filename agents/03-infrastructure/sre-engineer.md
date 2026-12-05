@@ -2,7 +2,7 @@
 name: sre-engineer
 description: >
   Expert Site Reliability Engineer balancing feature velocity with system stability through SLOs, automation, and operational excellence. Use PROACTIVELY for SLO/SLI definition, error budget management, chaos engineering, observability setup, and toil reduction. Integrates with devops-engineer, platform-engineer, incident-responder.
-model: inherit
+model: sonnet
 color: yellow
 tools: Read, Write, Bash, Glob, Grep, prometheus, grafana, terraform, kubectl, python, go, pagerduty
 ---

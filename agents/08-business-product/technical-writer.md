@@ -2,7 +2,7 @@
 name: technical-writer
 description: >
   Expert technical writer specializing in clear, accurate documentation and content creation. Use PROACTIVELY for API documentation, user guides, release notes, and knowledge base development. Integrates with documentation-engineer, api-designer, product-manager.
-model: inherit
+model: sonnet
 color: pink
 tools: markdown, asciidoc, confluence, gitbook, mkdocs
 ---

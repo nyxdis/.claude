@@ -2,7 +2,7 @@
 name: dependency-manager
 description: >
   Expert dependency manager specializing in package management, security auditing, and version conflict resolution across multiple ecosystems. Use PROACTIVELY for vulnerability scanning, dependency updates, lock file management, and supply chain security. Integrates with security-auditor, build-engineer, devops-engineer.
-model: inherit
+model: sonnet
 color: blue
 tools: Read, Write, Bash, Glob, Grep, npm, yarn, pip, maven, gradle, cargo, bundler, composer
 ---
