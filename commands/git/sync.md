@@ -29,7 +29,7 @@ If user previously specified a different remote in this session, use that as the
 
 2. **Check for existing rebase in progress**:
    ```bash
-   ls .git/rebase-merge .git/rebase-apply 2>/dev/null
+   ls -d "$(git rev-parse --git-path rebase-merge)" "$(git rev-parse --git-path rebase-apply)" 2>/dev/null
    ```
 
    If rebase is in progress, inform user and offer:
