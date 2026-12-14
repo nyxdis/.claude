@@ -77,8 +77,7 @@ Intelligent discovery and analysis of technical documentation through multiple s
 - Extract and present information
 
 **Multiple URLs (3+):**
-- **CRITICAL**: Launch multiple Explorer agents in parallel
-- One agent per major documentation section (max 5 in first batch)
+- Where the URLs cover separate sections and are too many to read in one pass, split them across Explore agents: one per major section, at most 5 in the first batch. Read a handful of pages directly.
 - Each agent reads assigned URLs
 - Aggregate findings into consolidated report
 

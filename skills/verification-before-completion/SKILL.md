@@ -10,19 +10,7 @@ languages: all
 
 ## Overview
 
-Claiming work is complete without verification is dishonesty, not efficiency.
-
-**Core principle:** Evidence before claims, always.
-
-**Violating the letter of this rule is violating the spirit of this rule.**
-
-## The Iron Law
-
-```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
-
-If you haven't run the verification command in this message, you cannot claim it passes.
+**Core principle:** state a result only with evidence from this turn. If you have not run the verification command since the last change, say the work is unverified instead of saying it passes.
 
 ## The Gate Function
 
@@ -37,7 +25,7 @@ BEFORE claiming any status or expressing satisfaction:
    - If YES: State claim WITH evidence
 5. ONLY THEN: Make the claim
 
-Skip any step = lying, not verifying
+A claim that skipped a step is unverified: report it as such.
 ```
 
 ## Common Failures

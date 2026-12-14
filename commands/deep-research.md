@@ -67,10 +67,7 @@ For software/codebase analysis:
    - Read key files completely, not partially
    - Trace execution paths through the code
 
-4. **Delegate to subagents** for parallel analysis:
-   - Security audit subagent: vulnerability scanning
-   - Performance subagent: bottleneck identification
-   - Documentation subagent: API surface mapping
+4. **Delegate where the question splits** into independent tracks (for example security, performance, API surface): give each its own subagent. A question that fits in one pass needs none.
 </codebase_research>
 
 <technical_research>

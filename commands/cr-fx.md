@@ -105,7 +105,7 @@ AskUserQuestion(
 ```
 
 ### Decision Point 2: Category Selection (Before Agent Deployment)
-Ask which categories to remediate:
+Ask which categories to remediate. The question lists the four fixer categories; Test Coverage and Documentation findings, when present, are handled in Phase 4, so say so beside the question:
 
 ```
 AskUserQuestion(
@@ -238,8 +238,7 @@ Deploy Agent tool with appropriate subagent_types based on user selections.
 <parallel_remediation>
 ### Agent Deployment Pattern
 
-**IMPORTANT**: Use Agent tool with these exact subagent_type values.
-Only deploy agents for categories the user selected in Decision Point 2.
+Use the `subagent_type` values below, and deploy agents only for the categories the user selected in Decision Point 2.
 
 ```
 When SECURITY findings selected:
@@ -259,9 +258,8 @@ Agent(
      - Secrets: Move to environment variables
      - SQL: Use parameterized queries
      - Dependencies: Update to patched versions
-  3. Add defensive measures beyond the immediate fix
-  4. Write/update tests to verify and prevent regression
-  5. Document the security consideration
+  3. Write/update tests to verify and prevent regression
+  4. Document the security consideration
 
   Output: File modified, changes made, tests added, verification"
 )
@@ -345,7 +343,12 @@ Agent(
 
 ## Phase 4: Supporting Specialists
 
-After primary fixes, deploy supporting specialists:
+After primary fixes, deploy a supporting specialist only where it has work:
+
+- `test-automator`: when Test Coverage findings are in scope, or a fix landed without a test.
+- `documentation-engineer`: when Documentation findings are in scope, or a fix changed documented behavior.
+
+Give each the findings of its category along with the fixes. Skip Phase 4 when neither applies.
 
 <supporting_specialists>
 ```
@@ -515,9 +518,9 @@ Generate `.claude/reviews/REMEDIATION_REPORT.md` with:
 
 | Verifier | Result |
 |----------|--------|
-| silent-failure-hunter | [findings or ✅] |
-| code-simplifier | [simplifications or ✅] |
-| pr-test-analyzer | [gaps or ✅] |
+| code-reviewer: silent failures | [findings or ✅] |
+| code-reviewer: simplification | [simplifications or ✅] |
+| code-reviewer: test quality | [gaps or ✅] |
 
 ## Fixes Applied
 [Detailed fix log by category]
@@ -566,7 +569,7 @@ Locate and parse CODE_REVIEW.md or REMEDIATION_TASKS.md in `.claude/reviews/`
 Launch parallel Agent calls for selected categories
 
 ### Step 6: Deploy Supporting Specialists
-Launch test-automator and documentation-engineer
+Launch test-automator and documentation-engineer where Phase 4 calls for them
 
 ### Step 7: Verification
 

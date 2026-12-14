@@ -106,13 +106,13 @@ READ → UNDERSTAND → VERIFY → EVALUATE → RESPOND → IMPLEMENT
 
 ## Verification Gates Protocol
 
-### The Iron Law
-**NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE**
+### Core Principle
+State a result only with evidence from this turn. If you have not run the verification command since the last change, say the work is unverified.
 
 ### Gate Function
 IDENTIFY command → RUN full command → READ output → VERIFY confirms claim → THEN claim
 
-Skip any step = lying, not verifying
+A claim that skipped a step is unverified: report it as such.
 
 ### Requirements
 - Tests pass: Test output shows 0 failures

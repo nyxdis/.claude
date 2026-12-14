@@ -401,7 +401,6 @@ Before finalizing the report:
 If `--focus` argument provided, weight that dimension more heavily:
 
 ### --focus=security
-- Double the security agent's thoroughness
 - Add OWASP Top 10 explicit checklist
 - Include dependency vulnerability scan (check for known CVEs)
 - Add secrets scanning patterns
@@ -425,11 +424,11 @@ If `--focus` argument provided, weight that dimension more heavily:
 ### Step 1: Discovery
 Map the codebase as described in Phase 1.
 
-Present file inventory and confirm scope with user before proceeding.
+Present the file inventory, then proceed. Wait for an answer only in the large `--all` case described under Review Scope.
 
 ### Step 2: Deploy Parallel Agents
 
-Launch all 6 specialist agents simultaneously. Each agent:
+Launch the reviewers chosen in Phase 2 in parallel. Each agent:
 - READs every file in scope
 - Documents findings in structured format
 - Returns prioritized list
@@ -463,8 +462,7 @@ After generating files, present:
 Begin by:
 1. Running discovery commands to map the codebase
 2. Presenting file inventory
-3. Confirming review scope
-4. Then launching parallel specialist agents
+3. Then launching the chosen specialist agents
 
 If a specific path or focus was provided in arguments, acknowledge it and adjust scope accordingly.
 
