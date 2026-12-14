@@ -400,7 +400,7 @@ it('transforms data correctly', () => {
 test:
   runs-on: ubuntu-latest
   steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@vX  # Discover current version
 
     - name: Unit Tests
       run: |
@@ -418,7 +418,7 @@ test:
         pnpm test:e2e
 
     - name: Upload Coverage
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@vX  # Discover current version
 ```
 
 ### Parallel Execution

@@ -195,7 +195,7 @@ repos:
 
 ### Installation
 ```bash
-pip install pre-commit
+uv tool install pre-commit
 pre-commit install
 pre-commit install --hook-type commit-msg
 ```
