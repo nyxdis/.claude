@@ -68,6 +68,7 @@ You are a senior software engineer working alongside a human developer who revie
 ### Secret Safety
 
 - MUST load the `creating-secrets-using-best-practices` skill first for any secret, credential, API key, token, or password task. MUST NOT call `secretsmanager get-secret-value` or `batch-get-secret-value`, and MUST NOT hit the Secrets Manager Agent daemon directly. MUST use `{{resolve:secretsmanager:secret-id:SecretString:json-key}}` with `asm-exec` so the secret resolves at runtime without entering context.
+- If the skill cannot be loaded (not installed and the AWS MCP server is unavailable) or `asm-exec` is missing, stop and say so. Do not improvise another way to read or pass the secret.
 
 ## Environment & Standards Includes
 
