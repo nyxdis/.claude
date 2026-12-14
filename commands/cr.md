@@ -138,7 +138,7 @@ Subagent 3 - Architecture Reviewer:
 - SOLID principle violations
 - Design pattern misuse or opportunities
 - Circular dependencies
-- God classes/functions (>300 lines)
+- God classes/functions
 - Inappropriate coupling
 - Layer violations (e.g., DB access in controllers)
 - Missing abstractions
@@ -158,13 +158,13 @@ Subagent 4 - Code Quality Analyst:
 "You are a code quality specialist. Review the files in scope for:
 - DRY violations (duplicated code blocks)
 - Dead code (unused functions, unreachable branches)
-- Overly complex functions (cyclomatic complexity >10)
+- Overly complex functions
 - Poor naming conventions
 - Magic numbers/strings
 - Missing error handling
 - Inconsistent code style
-- Long parameter lists (>5 params)
-- Deep nesting (>4 levels)
+- Long parameter lists
+- Deep nesting
 - Missing type hints/annotations
 
 READ every file in scope. For each finding, document:

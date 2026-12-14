@@ -7,14 +7,14 @@ This document provides comprehensive workflow examples for the docs-seeker skill
 ### When to Use Multiple Agents
 
 Deploy parallel agents when:
-- llms.txt contains more than 3 URLs
+- llms.txt lists more URLs, in separate sections, than fit in one pass
 - Repository has multiple documentation directories
 - Need to check multiple versions
 - Comprehensive coverage required
 
 ### How to Launch Parallel Agents
 
-Use Task tool with `Explore` subagent:
+Use Agent tool with `Explore` subagent:
 
 ```markdown
 Example for 5 URLs:
@@ -27,29 +27,20 @@ Example for 5 URLs:
 
 ### Agent Distribution Guidelines
 
-**Small documentation sets (1-3 URLs):**
-- Deploy 2 Explore agents to handle all URLs
-- Simple, straightforward extraction
-- Fastest for small amounts
+**A handful of URLs:**
+- Read them directly with WebFetch
 
-**Medium documentation sets (4-10 URLs):**
-- Deploy 3-6 Explore agents
-- Balance workload evenly
-- Group related URLs together
-
-**Large documentation sets (11+ URLs):**
-- Deploy 7-15 Explore agents (max)
+**More than fit in one pass:**
+- One Explore agent per major section, at most 5 in the first batch
 - Prioritize most relevant URLs first
 - Group related URLs together
-- Balance workload evenly
-- Avoid over-parallelization
 
 ### Best Distribution Practices
 
 1. **Group related content**: Keep related URLs with same agent
 2. **Balance workload**: Distribute URLs evenly by estimated size
 3. **Prioritize critical docs**: Assign core docs first
-4. **Avoid over-parallelization**: Max 7 agents to avoid overwhelming
+4. **Avoid over-parallelization**: at most 5 agents in the first batch
 5. **Sequential batches**: For 15+ URLs, use two sequential batches
 
 ## Workflow Examples
@@ -73,7 +64,7 @@ Step 2: Process llms.txt
 → Result: Contains 8 documentation URLs
 
 Step 3: Parallel Exploration
-→ Launch 3 Explorer agents simultaneously:
+→ Launch 3 Explore agents simultaneously:
 
   Agent 1 (URLs 1-3):
   - https://docs.astro.build/en/getting-started/
@@ -178,7 +169,7 @@ Step 2: Search Both Versions
 → WebSearch: "[library] v2 llms.txt"
 
 Step 3: Launch Parallel Version Analysis
-→ Deploy two sets of Explorer agents:
+→ Deploy two sets of Explore agents:
 
   Set A - v1 Documentation (3 agents):
   Agent 1: Core concepts v1
@@ -217,25 +208,25 @@ Step 1: Exhaust Structured Sources
 → WebSearch: GitHub repo (not found or no docs)
 → WebSearch: Official website (minimal content)
 
-Step 2: Deploy Researcher Agents
-→ Launch 4 Researcher agents in parallel:
+Step 2: Deploy research-analyst agents
+→ Launch 4 research-analyst agents in parallel:
 
-  Researcher 1: Official sources
+  Agent 1: Official sources
   - Package registry page (npm, PyPI, etc.)
   - Official website
   - Release notes
 
-  Researcher 2: Tutorial content
+  Agent 2: Tutorial content
   - Blog posts
   - Getting started guides
   - Video tutorials
 
-  Researcher 3: Community resources
+  Agent 3: Community resources
   - Stack Overflow discussions
   - Reddit threads
   - GitHub issues/discussions
 
-  Researcher 4: API & reference
+  Agent 4: API & reference
   - Auto-generated docs
   - Code examples in wild
   - Community examples
@@ -272,7 +263,7 @@ Step 2: Prioritize URLs
   - Supplementary (6): Advanced topics, internals
 
 Step 3: Phase 1 - Critical Documentation
-→ Launch 5 Explorer agents:
+→ Launch 5 Explore agents:
   Agent 1: URLs 1-2 (Getting started)
   Agent 2: URLs 3-4 (Installation & setup)
   Agent 3: URLs 5-6 (Core concepts)
@@ -283,7 +274,7 @@ Step 3: Phase 1 - Critical Documentation
 → Quick review of coverage
 
 Step 4: Phase 2 - Important Documentation
-→ Launch 5 Explorer agents:
+→ Launch 5 Explore agents:
   Agent 6: URLs 10-11 (Routing guide)
   Agent 7: URLs 12-13 (Data fetching)
   Agent 8: URLs 14-15 (Authentication)
@@ -321,7 +312,7 @@ Time: 3x single URL fetch time
 
 **Good approach:**
 ```
-1. Launch 3 Explorer agents simultaneously
+1. Launch 3 Explore agents simultaneously
 2. Each reads one URL
 3. All complete in parallel
 4. Aggregate results
@@ -423,35 +414,31 @@ Does llms.txt exist?
   ↓
 YES → How many URLs?
   ↓
-  1-3 URLs → Single WebFetch/Explorer
-  4+ URLs → Parallel Explorers
+  A handful of URLs → Read directly with WebFetch
+  More than fit in one pass → One Explore agent per major section
   ↓
 NO → Is there GitHub repo?
   ↓
   YES → Is Repomix feasible?
     ↓
     YES → Use Repomix
-    NO → Manual exploration with Explorers
+    NO → Manual exploration with Explore agents
   ↓
-  NO → Deploy Researcher agents
+  NO → Deploy research-analyst agents
 ```
 
 ### Choosing Agent Count
 
 ```
-URL Count < 3
+A handful of URLs
   ↓
-Single Explorer
+Read directly with WebFetch
   ↓
-URL Count 4-10
+More than fit in one pass
   ↓
-3-5 Explorers
+One Explore agent per major section, at most 5
   ↓
-URL Count 11-20
-  ↓
-5-7 Explorers (or two phases)
-  ↓
-URL Count > 20
+Still more sections
   ↓
 Two-phase approach:
   Phase 1: 5 agents (critical)

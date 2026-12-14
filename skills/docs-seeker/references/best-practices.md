@@ -44,7 +44,7 @@ Still not found?
 Best approach (context7.com):
 1. Direct URL: https://context7.com/vercel/next.js/llms.txt
 2. WebFetch llms.txt
-3. Launch Explorer agents for URLs
+3. Launch Explore agents for URLs
 Total time: ~15 seconds
 
 Topic-specific approach:
@@ -57,7 +57,7 @@ Good fallback approach:
 1. context7.com returns 404
 2. WebSearch: "Astro llms.txt site:docs.astro.build"
 3. Found → WebFetch llms.txt
-4. Launch Explorer agents for URLs
+4. Launch Explore agents for URLs
 Total time: ~60 seconds
 
 Poor approach:
@@ -76,7 +76,7 @@ Fallback strategy when context7.com unavailable:
 - If domain is incorrect → try 2-3 alternatives, then move on
 - If documentation is very old → likely doesn't have llms.txt
 
-## 2. Use Parallel Agents Aggressively
+## 2. Use Parallel Agents Where the Sources Split
 
 ### Why
 
@@ -87,22 +87,21 @@ Fallback strategy when context7.com unavailable:
 
 ### Guidelines
 
-**Always use parallel for 3+ URLs:**
+**Match the agent count to the sources:**
 ```
-3 URLs → 1 Explorer agent (acceptable)
-4-10 URLs → 3-5 Explorer agents (optimal)
-11+ URLs → 5-7 agents in phases (best)
+A handful of URLs → read them directly with WebFetch
+More than fit in one pass → one Explore agent per major section, at most 5 in the first batch
 ```
 
 **Launch all agents in single message:**
 ```
 Good:
-[Send one message with 5 Task tool calls]
+[Send one message with 5 Agent tool calls]
 
 Bad:
-[Send message with Task call]
+[Send message with Agent call]
 [Wait for result]
-[Send another message with Task call]
+[Send another message with Agent call]
 [Wait for result]
 ...
 ```
@@ -442,8 +441,8 @@ WebSearch: 30 seconds
 WebFetch: 60 seconds
 Repository clone: 5 minutes
 Repomix processing: 10 minutes
-Explorer agent: 5 minutes per URL
-Researcher agent: 10 minutes
+Explore agent: 5 minutes per URL
+research-analyst agent: 10 minutes
 ```
 
 ### Time Budgets
@@ -604,7 +603,7 @@ To fetch fresh, say "refresh" or "get latest".
 
 ### During Exploration
 
-- [ ] Use parallel agents for 3+ URLs
+- [ ] Use parallel agents only where the URLs split into sections too large to read directly
 - [ ] Launch all agents in single message
 - [ ] Distribute workload evenly
 - [ ] Monitor for errors/timeouts

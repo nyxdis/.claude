@@ -114,7 +114,7 @@ Documentation requires authentication.
 - Add delays between requests
 - Use alternative sources (cached, mirrors)
 - Prioritize critical pages
-- Use Researcher agents instead of API
+- Use research-analyst agents instead of API
 - Switch to repository analysis
 ```
 
@@ -264,7 +264,7 @@ Primary documentation is video-based: [url]
 1. Try shallow clone: git clone --depth 1
 2. Focus on docs only: repomix --include "docs/**"
 3. Exclude binaries: --exclude "*.png,*.jpg,dist/**"
-4. If fails: Use Explorer agents on specific files
+4. If fails: Use Explore agents on specific files
 5. Note limitation in report
 ```
 
@@ -356,7 +356,7 @@ Primary documentation in: Japanese
 
 **Mitigation:**
 ```
-1. Use Researcher agents
+1. Use research-analyst agents
 2. Prioritize official sources
 3. Cross-reference findings
 4. Note conflicts clearly
@@ -479,7 +479,7 @@ multiple sources. Conflicts resolved by prioritizing official sources.
 **Optimal:**
 ```
 - Found llms.txt immediately
-- Parallel agents for all URLs
+- Parallel agents only where the URLs split into sections
 - Single batch processing
 - Completed in <2 minutes
 - No wasted operations

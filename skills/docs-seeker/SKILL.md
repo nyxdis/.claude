@@ -12,8 +12,8 @@ Intelligent discovery and analysis of technical documentation through multiple s
 
 1. **llms.txt-first**: Search for standardized AI-friendly documentation
 2. **Repository analysis**: Use Repomix to analyze GitHub repositories
-3. **Parallel exploration**: Deploy multiple Explorer agents for comprehensive coverage
-4. **Fallback research**: Use Researcher agents when other methods unavailable
+3. **Parallel exploration**: Split large documentation sets across Explore agents
+4. **Fallback research**: Use research-analyst agents when other methods are unavailable
 
 ## Core Workflow
 
@@ -83,7 +83,7 @@ Intelligent discovery and analysis of technical documentation through multiple s
 
 Example:
 ```
-Launch 3 Explorer agents simultaneously:
+Launch 3 Explore agents in one message:
 - Agent 1: getting-started.md, installation.md
 - Agent 2: api-reference.md, core-concepts.md
 - Agent 3: examples.md, best-practices.md
@@ -111,15 +111,14 @@ Launch 3 Explorer agents simultaneously:
 ### Phase 4: Fallback Research
 
 **When no GitHub repository exists:**
-- Launch multiple Researcher agents in parallel
+- Launch research-analyst agents in parallel, one per focus area
 - Focus areas: official docs, tutorials, API references, community guides
 - Aggregate findings into consolidated report
 
 ## Agent Distribution Guidelines
 
-- **1-3 URLs**: Single Explorer agent
-- **4-10 URLs**: 3-5 Explorer agents (2-3 URLs each)
-- **11+ URLs**: 5-7 Explorer agents (prioritize most relevant)
+- **A handful of URLs**: read them directly with WebFetch
+- **More than fit in one pass**: one Explore agent per major section, at most 5 in the first batch
 
 ## Version Handling
 
@@ -157,8 +156,8 @@ Launch 3 Explorer agents simultaneously:
 **Tool selection:**
 - WebSearch → Find llms.txt URLs, GitHub repositories
 - WebFetch → Read single documentation pages
-- Task (Explore) → Multiple URLs, parallel exploration
-- Task (Researcher) → Scattered documentation, diverse sources
+- Agent (Explore) → Many URLs in separate sections
+- Agent (research-analyst) → Scattered documentation, diverse sources
 - Repomix → Complete codebase analysis
 
 **Popular llms.txt locations (try context7.com first):**
@@ -177,7 +176,7 @@ Launch 3 Explorer agents simultaneously:
 ## Error Handling
 
 - **llms.txt not accessible** → Try alternative domains → Repository analysis
-- **Repository not found** → Search official website → Use Researcher agents
+- **Repository not found** → Search official website → Use research-analyst agents
 - **Repomix fails** → Try /docs directory only → Manual exploration
 - **Multiple conflicting sources** → Prioritize official → Note versions
 
@@ -185,7 +184,7 @@ Launch 3 Explorer agents simultaneously:
 
 1. **Prioritize context7.com for llms.txt** — Most comprehensive and up-to-date aggregator
 2. **Use topic parameters when applicable** — Enables targeted searches with ?topic=...
-3. **Use parallel agents aggressively** — Faster results, better coverage
+3. **Use parallel agents where the sources split** into sections too large to read directly
 4. **Verify official sources as fallback** — Use when context7.com unavailable
 5. **Report methodology** — Tell user which approach was used
 6. **Handle versions explicitly** — Don't assume latest

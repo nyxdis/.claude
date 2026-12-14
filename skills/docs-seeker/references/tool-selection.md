@@ -88,15 +88,15 @@ Avoid: "best react tutorial" (not official)
 - Note last-modified dates when available
 
 **Limitations:**
-- Single URL at a time (use Explorer for multiple)
+- Single URL at a time (use Explore agent for multiple)
 - May timeout on very large pages
 - Cannot handle dynamic content
 - No JavaScript execution
 
-## Task Tool with Explore Subagent
+## Agent Tool with Explore Subagent
 
 **Use when:**
-- Multiple URLs to read (3+)
+- More URLs, in separate sections, than fit in one pass
 - Need parallel exploration
 - Comprehensive documentation coverage
 - Time-sensitive requests
@@ -106,7 +106,7 @@ Avoid: "best react tutorial" (not official)
 - Launch all agents in single message
 - Distribute workload evenly
 - Group related URLs per agent
-- Maximum 7 agents per batch
+- At most 5 agents in the first batch
 - Provide clear extraction goals
 
 **Example prompt:**
@@ -123,7 +123,7 @@ URLs:
 - [url3]"
 ```
 
-## Task Tool with Researcher Subagent
+## Agent Tool with research-analyst Subagent
 
 **Use when:**
 - No structured documentation found
@@ -197,7 +197,7 @@ repomix --exclude "*.png,*.jpg,*.pdf" --output repomix-output.xml
 # Option 1: Focus on docs directory only
 repomix --include "docs/**,README.md" --output docs.xml
 
-# Option 2: Use Explorer agents to read specific files
+# Option 2: Use Explore agents to read specific files
 # Launch agents to read key documentation files directly
 
 # Option 3: Manual repository exploration
@@ -234,11 +234,11 @@ Single URL?
   NO → Continue
   ↓
 1-3 URLs?
-  YES → Single Explorer agent
+  YES → Read them directly with WebFetch
   NO → Continue
   ↓
 4+ URLs?
-  YES → Multiple Explorer agents (3-7)
+  YES → One Explore agent per major section (at most 5)
   NO → Continue
   ↓
 Need repository analysis?
@@ -246,7 +246,7 @@ Need repository analysis?
   NO → Continue
   ↓
 No structured docs?
-  YES → Researcher agents
+  YES → research-analyst agents
 ```
 
 ## Quick Reference
@@ -257,6 +257,6 @@ No structured docs?
 | context7.com?topic= | Targeted search | Instant | Focused | Low |
 | WebSearch | Finding URLs | Fast | Narrow | Low |
 | WebFetch | Single page | Fast | Single | Low |
-| Explorer | Multiple URLs | Fast | Medium | Medium |
-| Researcher | Scattered info | Slow | Wide | High |
+| Explore agent | Multiple URLs | Fast | Medium | Medium |
+| research-analyst | Scattered info | Slow | Wide | High |
 | Repomix | Repository | Medium | Complete | Medium |

@@ -172,7 +172,7 @@ Step 10: Fetch URL 10 (5s)
 ```
 Time: ~5-10 seconds total
 
-Step 1: Launch 5 Explorer agents (simultaneous)
+Step 1: Launch 5 Explore agents (simultaneous)
   Agent 1: URLs 1-2
   Agent 2: URLs 3-4
   Agent 3: URLs 5-6
@@ -397,7 +397,7 @@ Total: 2m 45s ✓
 00:00 - Start
 00:30 - llms.txt not found
 00:45 - Repository not found
-01:00 - Launched 4 Researcher agents
+01:00 - Launched 4 research-analyst agents
 05:00 - All research complete
 06:00 - Aggregated findings
 06:30 - Report ready

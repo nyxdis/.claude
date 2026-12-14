@@ -174,7 +174,7 @@ pip show [package-name]
 ```
 
 **6. If all fail:**
-- Use Researcher agents (Phase 4)
+- Use research-analyst agents (Phase 4)
 - Note: "No public repository available"
 
 ### Common Causes
@@ -233,12 +233,12 @@ cd /tmp/docs-analysis
 repomix --output repomix-output.xml
 ```
 
-**5. Alternative: Explorer agents**
+**5. Alternative: Explore agents**
 ```
 If Repomix fails completely:
 1. Read README.md directly
 2. List /docs directory structure
-3. Launch Explorer agents for key files
+3. Launch Explore agents for key files
 4. Read specific documentation files
 ```
 
@@ -272,7 +272,7 @@ pkill -9 repomix
 | 50-200MB | Exclude binaries |
 | 200-500MB | Focus on /docs |
 | 500MB-1GB | Shallow clone + focus |
-| >1GB | Explorer agents only |
+| >1GB | Explore agents only |
 
 ## Multiple Conflicting Sources
 
@@ -383,7 +383,7 @@ Instead of:
 - WebFetch URL 3
 
 Use:
-- Launch 3 Explorer agents (single batch)
+- Launch 3 Explore agents (single batch)
 ```
 
 **4. Cache aggressively:**

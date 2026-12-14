@@ -300,7 +300,6 @@ Add to your CI pipeline:
 
 - **fix_deprecations.py**: Main script that detects and fixes deprecated Python patterns using AST parsing and intelligent replacement
 - **deprecation_patterns.json**: Configuration file defining all supported deprecation patterns - easily extensible for new patterns
-- **test_deprecations.py**: Test suite to verify the fixer works correctly on various code patterns
 
 ## Example Workflow
 
