@@ -152,10 +152,7 @@ repomix --init  # creates repomix.config.json
 
 Repomix automatically counts tokens for individual files, total repository, and per-format output.
 
-Typical LLM context limits:
-- Claude Sonnet 4.5: ~200K tokens
-- GPT-4: ~128K tokens
-- GPT-3.5: ~16K tokens
+Compare the token count with the context window of the model that will read the output; look the limit up, since it changes between model versions.
 
 ## Security Considerations
 
