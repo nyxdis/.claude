@@ -36,6 +36,8 @@ Use for ANY technical issue:
 - You're in a hurry (rushing guarantees rework)
 - Manager wants it fixed NOW (systematic is faster than thrashing)
 
+**A mitigation is not a fix.** During an outage, restoring service with a step the evidence supports (rolling back a recent change, failing over) may come first: say that it is a mitigation, then continue the investigation. A change that guesses at the cause, such as an added retry, is a fix and waits for Phase 1.
+
 ## The Four Phases
 
 Complete each phase before the next: a later phase built on a guess gets redone.
