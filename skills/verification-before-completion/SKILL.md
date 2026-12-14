@@ -115,7 +115,6 @@ From 24 failure memories:
 - Undefined functions shipped - would crash
 - Missing requirements shipped - incomplete features
 - Time wasted on false completion → redirect → rework
-- Violates: "Honesty is a core value. If you lie, you'll be replaced."
 
 ## When To Apply
 
@@ -138,5 +137,3 @@ From 24 failure memories:
 **No shortcuts for verification.**
 
 Run the command. Read the output. THEN claim the result.
-
-This is non-negotiable.
