@@ -241,6 +241,8 @@ If systematic investigation reveals issue is truly environmental, timing-depende
 3. Implement appropriate handling (retry, timeout, error message)
 4. Add monitoring/logging for future investigation
 
+Reach this conclusion only after completing all four phases: an unfinished investigation looks the same as "no root cause".
+
 ## Integration with Other Skills
 
 This skill works with:
