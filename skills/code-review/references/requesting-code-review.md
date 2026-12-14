@@ -12,7 +12,7 @@ Dispatch code-reviewer subagent to catch issues before they cascade.
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-driven development
+- After a subagent's change that is too large or too risky to review by reading its diff
 - After completing major feature
 - Before merge to main
 
@@ -77,8 +77,8 @@ You: [Fix progress indicators]
 ## Integration with Workflows
 
 **Subagent-Driven Development:**
-- Review after EACH task
-- Catch issues before they compound
+- Read each returned diff yourself
+- Request a code-reviewer review for large or risky changes
 - Fix before moving to next task
 
 **Executing Plans:**

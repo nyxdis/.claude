@@ -35,7 +35,7 @@ Trigger when:
 
 ### Requesting Review
 Trigger when:
-- Completing tasks in subagent-driven development (after EACH task)
+- A subagent's change is too large or too risky to review by reading its diff
 - Finishing major features or refactors
 - Before merging to main branch
 - Stuck and need fresh perspective
@@ -93,7 +93,7 @@ READ → UNDERSTAND → VERIFY → EVALUATE → RESPOND → IMPLEMENT
 ## Requesting Review Protocol
 
 ### When to Request
-- After each task in subagent-driven development
+- After a subagent's change that is too large or too risky to review by reading its diff
 - After major feature completion
 - Before merge to main
 
@@ -127,7 +127,7 @@ Using "should"/"probably"/"seems to", expressing satisfaction before verificatio
 
 ## Integration with Workflows
 
-- **Subagent-Driven:** Review after EACH task, verify before moving to next
+- **Subagent-Driven:** Read each returned diff yourself; request a code-reviewer review for large or risky changes, and verify before moving to the next task
 - **Pull Requests:** Verify tests pass, request code-reviewer review before merge
 - **General:** Apply verification gates before any status claims, push back on invalid feedback
 

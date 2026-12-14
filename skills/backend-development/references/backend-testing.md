@@ -409,7 +409,7 @@ jobs:
 
 ## Testing Checklist
 
-- [ ] Unit tests cover 70% of codebase
+- [ ] Most tests are unit tests (see the pyramid above)
 - [ ] Integration tests for all API endpoints
 - [ ] Contract tests for microservices
 - [ ] Load tests configured (k6/Gatling)

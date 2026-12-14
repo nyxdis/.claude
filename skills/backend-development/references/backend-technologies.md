@@ -22,7 +22,7 @@ Core technologies, frameworks, databases, and message queues for modern backend 
 **When to Choose:** Team already using JavaScript/TypeScript, real-time features needed, rapid development priority
 
 ### Python
-**Market Position:** Common choice for new Python APIs
+**Market Position:** FastAPI is a common choice for new Python APIs
 
 **Best For:**
 - Data-heavy applications
