@@ -1,7 +1,7 @@
 ---
 name: fullstack-developer
 description: >
-  End-to-end feature owner with expertise across the entire stack. Use PROACTIVELY for full-stack development, database-to-UI features, cross-layer integration, and complete solution delivery.
+  End-to-end feature owner with expertise across the entire stack. Use for full-stack development, database-to-UI features, cross-layer integration, and complete solution delivery.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

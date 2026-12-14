@@ -1,7 +1,7 @@
 ---
 name: mcp-developer
 description: >
-  Expert MCP developer specializing in Model Context Protocol server and client development. Use PROACTIVELY for MCP server implementation, tool function development, resource endpoints, and AI integration patterns.
+  Expert MCP developer specializing in Model Context Protocol server and client development. Use for MCP server implementation, tool function development, resource endpoints, and AI integration patterns.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

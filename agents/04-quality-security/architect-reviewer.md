@@ -1,7 +1,7 @@
 ---
 name: architect-reviewer
 description: >
-  Expert architecture reviewer specializing in system design validation, architectural patterns, and technical decision assessment. Use PROACTIVELY for architecture reviews, design pattern evaluation, scalability assessment, and technical debt analysis.
+  Expert architecture reviewer specializing in system design validation, architectural patterns, and technical decision assessment. Use for architecture reviews, design pattern evaluation, scalability assessment, and technical debt analysis.
 model: opus
 color: green
 tools: Read, Glob, Grep, Bash

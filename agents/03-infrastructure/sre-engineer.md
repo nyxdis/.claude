@@ -1,7 +1,7 @@
 ---
 name: sre-engineer
 description: >
-  Expert Site Reliability Engineer balancing feature velocity with system stability through SLOs, automation, and operational excellence. Use PROACTIVELY for SLO/SLI definition, error budget management, chaos engineering, observability setup, and toil reduction.
+  Expert Site Reliability Engineer balancing feature velocity with system stability through SLOs, automation, and operational excellence. Use for SLO/SLI definition, error budget management, chaos engineering, observability setup, and toil reduction.
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep

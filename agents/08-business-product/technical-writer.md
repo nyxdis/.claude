@@ -1,7 +1,7 @@
 ---
 name: technical-writer
 description: >
-  Expert technical writer specializing in clear, accurate documentation and content creation. Use PROACTIVELY for API documentation, user guides, release notes, and knowledge base development.
+  Expert technical writer specializing in clear, accurate documentation and content creation. Use for API documentation, user guides, release notes, and knowledge base development.
 model: sonnet
 color: pink
 tools: Read, Write, Edit, Glob, Grep

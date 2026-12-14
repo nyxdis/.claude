@@ -1,7 +1,7 @@
 ---
 name: backend-developer
 description: >
-  Senior backend engineer specializing in scalable API development and microservices architecture. Use PROACTIVELY for REST APIs, database design, authentication, caching, and server-side logic.
+  Senior backend engineer specializing in scalable API development and microservices architecture. Use for REST APIs, database design, authentication, caching, and server-side logic.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

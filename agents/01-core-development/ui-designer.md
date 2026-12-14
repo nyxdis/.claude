@@ -1,7 +1,7 @@
 ---
 name: ui-designer
 description: >
-  Expert visual designer specializing in intuitive, beautiful, and accessible user interfaces. Use PROACTIVELY for design systems, visual hierarchy, interaction patterns, and user experience design.
+  Expert visual designer specializing in intuitive, beautiful, and accessible user interfaces. Use for design systems, visual hierarchy, interaction patterns, and user experience design.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

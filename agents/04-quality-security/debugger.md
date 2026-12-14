@@ -1,7 +1,7 @@
 ---
 name: debugger
 description: >
-  Expert debugger specializing in complex issue diagnosis, root cause analysis, and systematic problem-solving. Use PROACTIVELY for bug investigation, crash analysis, memory debugging, performance profiling, and root cause identification.
+  Expert debugger specializing in complex issue diagnosis, root cause analysis, and systematic problem-solving. Use for bug investigation, crash analysis, memory debugging, performance profiling, and root cause identification.
 model: opus
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep

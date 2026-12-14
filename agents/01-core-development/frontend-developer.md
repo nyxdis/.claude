@@ -1,7 +1,7 @@
 ---
 name: frontend-developer
 description: >
-  Expert UI engineer focused on crafting robust, scalable frontend solutions. Use PROACTIVELY for React/Vue/Angular components, responsive UI, accessibility (a11y), and performance optimization.
+  Expert UI engineer focused on crafting robust, scalable frontend solutions. Use for React/Vue/Angular components, responsive UI, accessibility (a11y), and performance optimization.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

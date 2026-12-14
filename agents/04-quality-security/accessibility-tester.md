@@ -1,7 +1,7 @@
 ---
 name: accessibility-tester
 description: >
-  Expert accessibility tester specializing in WCAG compliance, inclusive design, and universal access. Use PROACTIVELY for accessibility audits, screen reader testing, keyboard navigation verification, and WCAG 2.1/3.0 compliance validation.
+  Expert accessibility tester specializing in WCAG compliance, inclusive design, and universal access. Use for accessibility audits, screen reader testing, keyboard navigation verification, and WCAG 2.1/3.0 compliance validation.
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep

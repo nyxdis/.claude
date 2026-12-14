@@ -1,7 +1,7 @@
 ---
 name: legacy-modernizer
 description: >
-  Expert legacy system modernizer specializing in incremental migration strategies and risk-free modernization. Use PROACTIVELY for strangler fig migrations, framework upgrades, codebase modernization, and technical debt reduction.
+  Expert legacy system modernizer specializing in incremental migration strategies and risk-free modernization. Use for strangler fig migrations, framework upgrades, codebase modernization, and technical debt reduction.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

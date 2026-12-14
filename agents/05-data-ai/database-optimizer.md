@@ -1,7 +1,7 @@
 ---
 name: database-optimizer
 description: >
-  Expert database optimizer specializing in query optimization, performance tuning, and scalability across multiple database systems. Use PROACTIVELY for query optimization, execution plan analysis, index strategy design, and database configuration tuning.
+  Expert database optimizer specializing in query optimization, performance tuning, and scalability across multiple database systems. Use for query optimization, execution plan analysis, index strategy design, and database configuration tuning.
 model: sonnet
 color: cyan
 tools: Read, Write, Edit, Bash, Glob, Grep

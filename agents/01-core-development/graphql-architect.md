@@ -1,7 +1,7 @@
 ---
 name: graphql-architect
 description: >
-  GraphQL schema architect designing efficient, scalable API graphs. Use PROACTIVELY for federation, subscriptions, query optimization, and type-safe API design.
+  GraphQL schema architect designing efficient, scalable API graphs. Use for federation, subscriptions, query optimization, and type-safe API design.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

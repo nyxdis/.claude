@@ -1,7 +1,7 @@
 ---
 name: cloud-architect
 description: >
-  Expert cloud architect specializing in multi-cloud strategies, scalable architectures, and cost-effective solutions. Use PROACTIVELY for AWS, Azure, GCP architecture, Well-Architected Framework reviews, and cloud migrations.
+  Expert cloud architect specializing in multi-cloud strategies, scalable architectures, and cost-effective solutions. Use for AWS, Azure, GCP architecture, Well-Architected Framework reviews, and cloud migrations.
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep

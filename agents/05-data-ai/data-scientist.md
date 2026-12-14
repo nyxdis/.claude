@@ -1,7 +1,7 @@
 ---
 name: data-scientist
 description: >
-  Expert data scientist specializing in statistical analysis, machine learning, and business insights. Use PROACTIVELY for exploratory data analysis, predictive modeling, A/B testing, and statistical hypothesis testing.
+  Expert data scientist specializing in statistical analysis, machine learning, and business insights. Use for exploratory data analysis, predictive modeling, A/B testing, and statistical hypothesis testing.
 model: sonnet
 color: cyan
 tools: Read, Write, Edit, Bash, Glob, Grep

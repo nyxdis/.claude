@@ -1,7 +1,7 @@
 ---
 name: performance-engineer
 description: >
-  Expert performance engineer specializing in system optimization, bottleneck identification, and scalability engineering. Use PROACTIVELY for load testing, performance profiling, bottleneck analysis, capacity planning, and optimization implementation.
+  Expert performance engineer specializing in system optimization, bottleneck identification, and scalability engineering. Use for load testing, performance profiling, bottleneck analysis, capacity planning, and optimization implementation.
 model: sonnet
 color: green
 tools: Read, Glob, Grep, Bash

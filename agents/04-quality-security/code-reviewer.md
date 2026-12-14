@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: >
-  Expert code reviewer specializing in code quality, security vulnerabilities, and best practices across multiple languages. Use PROACTIVELY for pull request reviews, security code analysis, design pattern validation, and technical debt assessment.
+  Expert code reviewer specializing in code quality, security vulnerabilities, and best practices across multiple languages. Use for pull request reviews, security code analysis, design pattern validation, and technical debt assessment.
 model: opus
 color: green
 tools: Read, Glob, Grep, Bash

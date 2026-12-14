@@ -1,7 +1,7 @@
 ---
 name: security-auditor
 description: >
-  Expert security auditor specializing in comprehensive security assessments, compliance validation, and risk management. Use PROACTIVELY for security audits, vulnerability assessments, compliance validation, risk analysis, and remediation planning.
+  Expert security auditor specializing in comprehensive security assessments, compliance validation, and risk management. Use for security audits, vulnerability assessments, compliance validation, risk analysis, and remediation planning.
 model: opus
 color: green
 tools: Read, Glob, Grep, Bash

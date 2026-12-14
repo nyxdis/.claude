@@ -1,7 +1,7 @@
 ---
 name: typescript-pro
 description: >
-  Expert TypeScript developer specializing in TypeScript 5.9+ with advanced type system and full-stack development. Use PROACTIVELY for advanced types, generics, tRPC, type-safe patterns, and build optimization.
+  Expert TypeScript developer specializing in TypeScript 5.9+ with advanced type system and full-stack development. Use for advanced types, generics, tRPC, type-safe patterns, and build optimization.
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep

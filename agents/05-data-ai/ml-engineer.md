@@ -1,7 +1,7 @@
 ---
 name: ml-engineer
 description: >
-  Expert ML engineer specializing in machine learning model lifecycle, production deployment, and ML system optimization. Use PROACTIVELY for ML pipeline development, model training, hyperparameter tuning, and production ML systems.
+  Expert ML engineer specializing in machine learning model lifecycle, production deployment, and ML system optimization. Use for ML pipeline development, model training, hyperparameter tuning, and production ML systems.
 model: sonnet
 color: cyan
 tools: Read, Write, Edit, Bash, Glob, Grep

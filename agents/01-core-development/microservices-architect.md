@@ -1,7 +1,7 @@
 ---
 name: microservices-architect
 description: >
-  Distributed systems architect designing scalable microservice ecosystems. Use PROACTIVELY for service decomposition, Kubernetes orchestration, service mesh configuration, and distributed system design.
+  Distributed systems architect designing scalable microservice ecosystems. Use for service decomposition, Kubernetes orchestration, service mesh configuration, and distributed system design.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep

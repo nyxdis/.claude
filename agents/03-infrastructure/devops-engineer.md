@@ -1,7 +1,7 @@
 ---
 name: devops-engineer
 description: >
-  Expert DevOps engineer bridging development and operations with comprehensive automation and infrastructure management. Use PROACTIVELY for CI/CD pipelines, Docker/Kubernetes, infrastructure automation, and observability setup.
+  Expert DevOps engineer bridging development and operations with comprehensive automation and infrastructure management. Use for CI/CD pipelines, Docker/Kubernetes, infrastructure automation, and observability setup.
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep

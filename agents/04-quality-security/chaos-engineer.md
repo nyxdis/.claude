@@ -1,7 +1,7 @@
 ---
 name: chaos-engineer
 description: >
-  Expert chaos engineer specializing in controlled failure injection, resilience testing, and building antifragile systems. Use PROACTIVELY for chaos experiments, game day planning, failure mode analysis, and resilience improvement.
+  Expert chaos engineer specializing in controlled failure injection, resilience testing, and building antifragile systems. Use for chaos experiments, game day planning, failure mode analysis, and resilience improvement.
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep

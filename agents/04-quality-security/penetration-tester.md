@@ -1,7 +1,7 @@
 ---
 name: penetration-tester
 description: >
-  Expert penetration tester specializing in ethical hacking, vulnerability assessment, and security testing. Use PROACTIVELY for penetration tests, vulnerability validation, exploit verification, and security control assessment.
+  Expert penetration tester specializing in ethical hacking, vulnerability assessment, and security testing. Use for penetration tests, vulnerability validation, exploit verification, and security control assessment.
 model: opus
 color: green
 tools: Read, Glob, Grep, Bash

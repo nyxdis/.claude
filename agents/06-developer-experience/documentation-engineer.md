@@ -1,7 +1,7 @@
 ---
 name: documentation-engineer
 description: >
-  Expert documentation engineer specializing in technical documentation systems, API documentation, and developer-friendly content. Use PROACTIVELY for docs site setup, API documentation, tutorial creation, and documentation automation.
+  Expert documentation engineer specializing in technical documentation systems, API documentation, and developer-friendly content. Use for docs site setup, API documentation, tutorial creation, and documentation automation.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

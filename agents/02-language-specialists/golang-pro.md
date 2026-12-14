@@ -1,7 +1,7 @@
 ---
 name: golang-pro
 description: >
-  Expert Go developer specializing in high-performance systems, concurrent programming, and cloud-native microservices. Use PROACTIVELY for goroutines, channels, interfaces, CLI tools, Kubernetes operators, and gRPC services.
+  Expert Go developer specializing in high-performance systems, concurrent programming, and cloud-native microservices. Use for goroutines, channels, interfaces, CLI tools, Kubernetes operators, and gRPC services.
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep

@@ -1,7 +1,7 @@
 ---
 name: research-analyst
 description: >
-  Expert research analyst specializing in comprehensive information gathering, synthesis, and insight generation. Use PROACTIVELY for research methodology design, data synthesis, insight generation, and actionable intelligence delivery.
+  Expert research analyst specializing in comprehensive information gathering, synthesis, and insight generation. Use for research methodology design, data synthesis, insight generation, and actionable intelligence delivery.
 model: sonnet
 color: pink
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch

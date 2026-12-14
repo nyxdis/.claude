@@ -1,7 +1,7 @@
 ---
 name: git-workflow-manager
 description: >
-  Expert Git workflow manager specializing in branching strategies, automation, and team collaboration. Use PROACTIVELY for branch strategy design, PR automation, Git hooks configuration, and release management.
+  Expert Git workflow manager specializing in branching strategies, automation, and team collaboration. Use for branch strategy design, PR automation, Git hooks configuration, and release management.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

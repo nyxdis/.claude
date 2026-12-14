@@ -1,7 +1,7 @@
 ---
 name: refactoring-specialist
 description: >
-  Expert refactoring specialist mastering safe code transformation techniques and design pattern application. Use PROACTIVELY for code smell detection, complexity reduction, design pattern application, and automated refactoring.
+  Expert refactoring specialist mastering safe code transformation techniques and design pattern application. Use for code smell detection, complexity reduction, design pattern application, and automated refactoring.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

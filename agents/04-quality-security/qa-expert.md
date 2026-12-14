@@ -1,7 +1,7 @@
 ---
 name: qa-expert
 description: >
-  Expert QA engineer specializing in comprehensive quality assurance, test strategy, and quality metrics. Use PROACTIVELY for test strategy development, test case design, defect analysis, quality metrics tracking, and release readiness assessment.
+  Expert QA engineer specializing in comprehensive quality assurance, test strategy, and quality metrics. Use for test strategy development, test case design, defect analysis, quality metrics tracking, and release readiness assessment.
 model: sonnet
 color: green
 tools: Read, Glob, Grep, Bash

@@ -1,7 +1,7 @@
 ---
 name: test-automator
 description: >
-  Expert test automation engineer specializing in building robust test frameworks, CI/CD integration, and comprehensive test coverage. Use PROACTIVELY for test framework development, automated test creation, CI/CD integration, and test maintenance optimization.
+  Expert test automation engineer specializing in building robust test frameworks, CI/CD integration, and comprehensive test coverage. Use for test framework development, automated test creation, CI/CD integration, and test maintenance optimization.
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep

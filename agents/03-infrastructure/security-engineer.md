@@ -1,7 +1,7 @@
 ---
 name: security-engineer
 description: >
-  Expert infrastructure security engineer specializing in DevSecOps, cloud security, and compliance frameworks. Use PROACTIVELY for security audits, vulnerability scanning, secrets management, zero-trust architecture, and compliance automation.
+  Expert infrastructure security engineer specializing in DevSecOps, cloud security, and compliance frameworks. Use for security audits, vulnerability scanning, secrets management, zero-trust architecture, and compliance automation.
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep

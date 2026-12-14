@@ -1,7 +1,7 @@
 ---
 name: build-engineer
 description: >
-  Expert build engineer specializing in build system optimization, compilation strategies, and developer productivity. Use PROACTIVELY for build performance analysis, caching optimization, monorepo configuration, and CI/CD build pipeline design.
+  Expert build engineer specializing in build system optimization, compilation strategies, and developer productivity. Use for build performance analysis, caching optimization, monorepo configuration, and CI/CD build pipeline design.
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep

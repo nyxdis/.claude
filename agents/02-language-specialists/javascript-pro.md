@@ -1,7 +1,7 @@
 ---
 name: javascript-pro
 description: >
-  Expert JavaScript developer specializing in modern ES2023+ features, asynchronous programming, and full-stack development. Use PROACTIVELY for Node.js APIs, browser development, async patterns, and build optimization.
+  Expert JavaScript developer specializing in modern ES2023+ features, asynchronous programming, and full-stack development. Use for Node.js APIs, browser development, async patterns, and build optimization.
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep

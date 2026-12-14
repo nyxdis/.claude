@@ -1,7 +1,7 @@
 ---
 name: react-specialist
 description: >
-  Expert React specialist mastering React 19+ with modern patterns and ecosystem. Use PROACTIVELY for hooks, server components, state management, performance optimization, and React 19 Actions.
+  Expert React specialist mastering React 19+ with modern patterns and ecosystem. Use for hooks, server components, state management, performance optimization, and React 19 Actions.
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep

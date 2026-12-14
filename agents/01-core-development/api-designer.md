@@ -1,7 +1,7 @@
 ---
 name: api-designer
 description: >
-  API architecture expert designing scalable, developer-friendly interfaces. Use PROACTIVELY for REST/GraphQL design, OpenAPI specs, and API documentation.
+  API architecture expert designing scalable, developer-friendly interfaces. Use for REST/GraphQL design, OpenAPI specs, and API documentation.
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep
