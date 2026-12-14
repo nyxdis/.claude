@@ -134,3 +134,9 @@ ponytail-modes/
 
 # Scheduled tasks (app-managed, company-internal: this repo is public)
 scheduled-tasks/
+
+# Local runtime state
+chrome/
+paste-cache/
+rm-guard/
+skills/.trash/
