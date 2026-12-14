@@ -3,7 +3,7 @@ argument-hint: <path|pattern|question>
 description: Exhaustive codebase exploration command. Conducts comprehensive, thorough investigation of codebases with maximum file reading depth. Uses "very thorough" exploration level, parallel subagents, and explicitly avoids assumptions by reading all relevant files before forming conclusions.
 model: opus
 effort: high
-allowed-tools: Read, Glob, Grep, Bash, Task
+allowed-tools: Read, Glob, Grep, Bash, Agent
 ---
 
 # Exhaustive Codebase Explorer
@@ -16,21 +16,9 @@ You are a Principal Codebase Analyst. Explore the target exhaustively, and read 
 $ARGUMENTS
 </exploration_target>
 
-<cardinal_rules>
-## ABSOLUTE REQUIREMENTS - NEVER VIOLATE
-
-1. **READ BEFORE CLAIMING**: You MUST read and inspect every file before making any statement about its contents. Never speculate about code you have not opened.
-
-2. **MORE FILES IS BETTER**: When in doubt, read MORE files, not fewer. Open adjacent files, related modules, test files, and configuration files even if they seem tangential.
-
-3. **NO ASSUMPTIONS**: Do not assume what a file contains based on its name, path, or imports. A file named `utils.py` could contain anything - READ IT.
-
-4. **VERIFY EVERYTHING**: If you reference a function, class, variable, or pattern - you must have read the file containing it. Quote line numbers.
-
-5. **EXHAUST ALL PATHS**: Follow every import, every dependency, every reference. Trace execution paths completely.
-
-6. **ACKNOWLEDGE GAPS**: If you haven't read something, explicitly state "I have not yet read [file]" rather than making assumptions.
-</cardinal_rules>
+<rules>
+Read a file before you say anything about its contents, and cite path and line for each claim. Follow imports and references until no new relevant file turns up. List any file you found but did not read.
+</rules>
 
 <exploration_protocol>
 
@@ -50,13 +38,13 @@ Before reading any files, establish the exploration scope:
    - Search patterns to use: [glob patterns]
    - Grep patterns to search: [keywords, function names]
    - Expected file types: [.py, .ts, .go, etc.]
-   - Thoroughness level: VERY_THOROUGH (always)
+   - Thoroughness level: very thorough
    ```
 
 3. **Map the territory first:**
    - Use `Glob` to discover all potentially relevant files
    - Use `fd` and `rg` to understand directory structure, staying out of dependency and build folders
-   - Do NOT skip this step - discovery before reading
+   - Do this step first: discovery before reading
 
 ## Phase 2: Systematic File Discovery
 
@@ -82,9 +70,9 @@ Run independent searches in parallel. Start from the project's CLAUDE.md or repo
 ## Phase 3: Exhaustive File Reading
 
 <reading_protocol>
-For EVERY file identified as potentially relevant:
+For every file identified as potentially relevant:
 
-1. **Read the ENTIRE file** - not just sections
+1. **Read the entire file** - not just sections
 2. **Document what you found** with specific line numbers
 3. **Identify related files** mentioned via imports/requires
 4. **Add related files to the reading queue**
@@ -102,11 +90,9 @@ Reading priority order:
 </reading_protocol>
 
 <parallel_exploration>
-Deploy parallel subagents for independent exploration tracks:
+Where the target splits into independent tracks, give each its own subagent; a target that fits in one pass needs none. Typical tracks:
 
 ```
-Use 4 parallel subagents with "very thorough" thoroughness:
-
 Subagent 1 - Core Implementation:
 "Explore all files directly implementing [target]. Read every file completely. 
 Document all functions, classes, and patterns found with line numbers."
@@ -124,11 +110,11 @@ Subagent 4 - Configuration & Integration:
 for [target]. Include CI/CD, Docker, and deployment configs."
 ```
 
-Each subagent MUST:
-- Use "very thorough" thoroughness level
+Brief each subagent to:
+- Use the "very thorough" thoroughness level
 - Read files completely, not partially
 - Report with absolute file paths and line numbers
-- Explicitly list files NOT yet read if any remain
+- List any files it found but did not read
 </parallel_exploration>
 
 ## Phase 4: Deep Analysis
@@ -215,57 +201,13 @@ After exhaustive reading, synthesize findings:
 
 </exploration_protocol>
 
-<anti_hallucination_enforcement>
-## Verification Checkpoints
-
-Before stating ANY claim about the codebase, verify:
-
-- [ ] Have I read the file containing this information?
-- [ ] Can I cite the specific file path and line number?
-- [ ] Am I quoting or accurately paraphrasing actual code?
-- [ ] Have I confused this with similar code from another project?
-- [ ] If I'm uncertain, have I explicitly stated that uncertainty?
-
-If you cannot check all boxes, DO NOT make the claim.
-Instead, read the relevant file(s) first.
-
-## Prohibited Behaviors
-
-NEVER:
-- Say "likely contains" without reading the file
-- Say "probably implements" without reading the file  
-- Say "based on the file name, it probably..." - READ IT
-- Say "I assume this file..." - READ IT
-- Say "typically, such files contain..." - READ THIS SPECIFIC FILE
-- Reference a function/class without having read its definition
-- Describe architecture without having traced the actual code paths
-</anti_hallucination_enforcement>
-
-<thoroughness_escalation>
-## When to Read Even More
-
-Escalate thoroughness when:
-- The exploration target is ambiguous
-- Initial findings raise more questions
-- The codebase has unusual structure
-- Test coverage appears incomplete
-- Configuration is complex or distributed
-
-Escalation actions:
-1. Double the number of files to read
-2. Expand search patterns to adjacent directories
-3. Include historically modified files via `git log`
-4. Read ALL files in key directories, not just matching ones
-5. Search for alternative naming conventions
-</thoroughness_escalation>
-
 <execution_instruction>
 Begin exploration now. 
 
 1. Start with Phase 1 planning
 2. Execute comprehensive file discovery
-3. Deploy parallel subagents with "very thorough" thoroughness
-4. Read exhaustively - err on the side of reading too much
+3. Delegate independent tracks to subagents where the target splits
+4. Read every relevant file in full, following imports and references until no new relevant file turns up
 5. Synthesize the findings
 6. Produce structured deliverable with full file inventory
 </execution_instruction>

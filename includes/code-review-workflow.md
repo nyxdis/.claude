@@ -5,14 +5,14 @@ Read this file when actually running `/cr` or `/cr-fx` — not needed for unrela
 ## `/cr` - Comprehensive Code Review
 
 **Benefits:**
-- **Parallel Analysis**: 6 specialist agents review simultaneously (Security, Performance, Architecture, Code Quality, Test Coverage, Documentation)
+- **Parallel Analysis**: up to 6 specialist agents review simultaneously (Security, Performance, Architecture, Code Quality, Test Coverage, Documentation)
 - **Severity-Driven**: Findings prioritized as Critical/High/Medium/Low with action timelines
 - **Actionable Output**: Every finding includes file:line, impact description, and remediation code example
 - **No Speculation**: Agents READ every file in scope—no guessing about unread code
 
 **Execution Phases:**
 1. **Discovery**: Settle the scope (the change against the default branch by default, a path, or `--all` for the whole repository), then map structure, entry points, configuration, and tests
-2. **Parallel Review**: Deploy 6 specialist subagents on the files in scope (security on `opus`, the rest on `sonnet`)
+2. **Parallel Review**: Deploy the specialist subagents the change calls for (up to 6) on the files in scope (security on `opus`, the rest on `sonnet`)
 3. **Synthesis**: Deduplicate, cross-reference, and prioritize findings
 4. **Report Generation**: Create, in `.claude/reviews/`, CODE_REVIEW.md, REVIEW_SUMMARY.md, REMEDIATION_TASKS.md
 
@@ -23,7 +23,7 @@ Read this file when actually running `/cr` or `/cr-fx` — not needed for unrela
 
 **Output Artifacts (in `.claude/reviews/`):**
 ```
-CODE_REVIEW.md       # Full report with health scores (X/10 per dimension)
+CODE_REVIEW.md       # Full report with finding counts per dimension
 REVIEW_SUMMARY.md    # Executive summary for quick review
 REMEDIATION_TASKS.md # Actionable checklist by priority
 ```

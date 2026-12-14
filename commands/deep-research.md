@@ -3,7 +3,7 @@ argument-hint: <research-topic|codebase-path|url>
 description: Deep research command. Conducts comprehensive, multi-phase investigation of any subject matter, codebase, or technical domain using subagent orchestration, and structured analysis workflows.
 model: opus
 effort: high
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Agent
 ---
 
 # Deep Research Protocol

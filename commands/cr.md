@@ -3,7 +3,7 @@ argument-hint: [path|--all|--focus=security|--focus=performance|--focus=maintain
 description: Comprehensive code review using parallel specialist agents. Produces actionable findings prioritized by severity with clear remediation paths. Outputs structured review report ready for implementation.
 model: opus
 effort: high
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 ---
 
 # /cr - Comprehensive Code Review
@@ -86,11 +86,11 @@ Every reviewer gets the list of files in scope. It reads all of them, plus whate
 
 ## Phase 2: Parallel Specialist Review
 
-Deploy 6 specialist subagents simultaneously, each with the list of files in scope. Run the Security Analyst on `opus` and the other five on `sonnet` (pass `model` on each call).
+Deploy the specialist reviewers the change calls for, each with the list of files in scope: all six for a change that touches every dimension, fewer when a dimension has nothing in scope. Run the Security Analyst on `opus` and the other five on `sonnet` (pass `model` on each call).
 
 <parallel_agents>
 ```
-Use 6 parallel subagents with "very thorough" thoroughness:
+Run the chosen reviewers in parallel with "very thorough" thoroughness:
 
 Subagent 1 - Security Analyst:
 "You are a security specialist. Review the files in scope for:
@@ -286,16 +286,14 @@ Produce comprehensive review document.
 
 ## Executive Summary
 
-### Overall Health Score: [X/10]
-
-| Dimension | Score | Critical | High | Medium | Low |
-|-----------|-------|----------|------|--------|-----|
-| Security | [X/10] | [n] | [n] | [n] | [n] |
-| Performance | [X/10] | [n] | [n] | [n] | [n] |
-| Architecture | [X/10] | [n] | [n] | [n] | [n] |
-| Code Quality | [X/10] | [n] | [n] | [n] | [n] |
-| Test Coverage | [X/10] | [n] | [n] | [n] | [n] |
-| Documentation | [X/10] | [n] | [n] | [n] | [n] |
+| Dimension | Critical | High | Medium | Low |
+|-----------|----------|------|--------|-----|
+| Security | [n] | [n] | [n] | [n] |
+| Performance | [n] | [n] | [n] | [n] |
+| Architecture | [n] | [n] | [n] | [n] |
+| Code Quality | [n] | [n] | [n] | [n] |
+| Test Coverage | [n] | [n] | [n] | [n] |
+| Documentation | [n] | [n] | [n] | [n] |
 
 ### Key Findings
 1. [Most critical finding summary]
@@ -442,7 +440,6 @@ Collect all agent outputs and:
 - Deduplicate overlapping findings
 - Cross-reference related issues
 - Apply severity matrix
-- Generate health scores
 
 ### Step 4: Generate Report
 
@@ -454,7 +451,7 @@ Create all three output artifacts in `.claude/reviews/`:
 ### Step 5: Present Summary
 
 After generating files, present:
-1. Overall health score
+1. Finding counts by severity and dimension
 2. Top 3-5 critical findings
 3. Recommended immediate actions
 4. Links to full report

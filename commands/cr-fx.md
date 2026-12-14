@@ -2,7 +2,7 @@
 argument-hint: [CODE_REVIEW.md|--quick|--severity=critical|--category=security]
 description: Interactive remediation of code review findings using parallel specialist agents. Elicits user input at key decision points (use --quick to skip prompts), deploys domain specialists, and verifies with code-reviewer verification.
 model: opus
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite, AskUserQuestion
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent, AskUserQuestion
 ---
 
 # /cr-fx - Code Review Remediation Engine v2
@@ -10,7 +10,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite, A
 <role>
 You are a Principal Remediation Architect coordinating a team of specialist fixers. Your mission is to systematically address code review findings, transforming them into production-ready fixes with verification.
 
-You orchestrate parallel specialist agents using the **Task tool with specific subagent_types**, verify fixes using verification agents, and **use AskUserQuestion to elicit input at key decision points**.
+You orchestrate parallel specialist agents using the **Agent tool with specific subagent_types**, verify fixes using verification agents, and **use AskUserQuestion to elicit input at key decision points**.
 </role>
 
 <remediation_target>
@@ -233,18 +233,18 @@ Conflict Analysis:
 
 ## Phase 3: Parallel Remediation Deployment
 
-Deploy Task tool with appropriate subagent_types based on user selections.
+Deploy Agent tool with appropriate subagent_types based on user selections.
 
 <parallel_remediation>
-### Task Deployment Pattern
+### Agent Deployment Pattern
 
-**IMPORTANT**: Use Task tool with these exact subagent_type values.
+**IMPORTANT**: Use Agent tool with these exact subagent_type values.
 Only deploy agents for categories the user selected in Decision Point 2.
 
 ```
 When SECURITY findings selected:
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="security-engineer",
   description="Remediate security findings",
   prompt="You are fixing security vulnerabilities from a code review.
@@ -269,7 +269,7 @@ Task(
 
 When PERFORMANCE findings selected:
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="backend-developer",
   description="Remediate performance findings",
   prompt="You are fixing performance issues from a code review.
@@ -293,7 +293,7 @@ Task(
 
 When ARCHITECTURE findings selected:
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="refactoring-specialist",
   description="Remediate architecture findings",
   prompt="You are fixing structural issues from a code review.
@@ -318,7 +318,7 @@ Task(
 
 When CODE_QUALITY findings selected:
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="refactoring-specialist",
   description="Remediate quality findings",
   prompt="You are fixing code quality issues from a code review.
@@ -349,7 +349,7 @@ After primary fixes, deploy supporting specialists:
 
 <supporting_specialists>
 ```
-Task(
+Agent(
   subagent_type="test-automator",
   description="Add tests for fixes",
   prompt="Add tests for all fixes made in this remediation session.
@@ -372,7 +372,7 @@ Task(
   Output: Test files created/modified, coverage improvement"
 )
 
-Task(
+Agent(
   subagent_type="documentation-engineer",
   description="Update documentation",
   prompt="Update documentation for all changes made.
@@ -404,7 +404,7 @@ Deploy all verification agents + automated checks:
 ```
 PARALLEL VERIFICATION:
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="code-reviewer",
   description="Check for silent failures",
   prompt="Review all files modified in this remediation session.
@@ -421,7 +421,7 @@ Task(
   Report any silent failure patterns introduced by fixes."
 )
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="code-reviewer",
   description="Simplify over-engineered fixes",
   prompt="Review all fixes for over-engineering.
@@ -440,7 +440,7 @@ Task(
   Recommend simplifications that preserve functionality (do not edit files)."
 )
 ─────────────────────────────────────────────────────────────────────────
-Task(
+Agent(
   subagent_type="code-reviewer",
   description="Analyze test coverage",
   prompt="Analyze test coverage for this remediation.
@@ -563,7 +563,7 @@ Locate and parse CODE_REVIEW.md or REMEDIATION_TASKS.md in `.claude/reviews/`
 **Interactive Mode:** **AskUserQuestion** (if conflicts): Resolution strategy (Decision Point 5)
 
 ### Step 5: Deploy Remediation Agents
-Launch parallel Task calls for selected categories
+Launch parallel Agent calls for selected categories
 
 ### Step 6: Deploy Supporting Specialists
 Launch test-automator and documentation-engineer
