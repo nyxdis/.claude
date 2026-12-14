@@ -78,7 +78,7 @@ SITUATION?
 READ → UNDERSTAND → VERIFY → EVALUATE → RESPOND → IMPLEMENT
 
 ### Key Rules
-- ❌ No performative agreement: "You're absolutely right!", "Great point!", "Thanks for [anything]"
+- Answer feedback with the technical evaluation, not with agreement or thanks
 - ❌ No implementation before verification
 - ✅ Restate requirement, ask questions, push back with technical reasoning, or just start working
 - ✅ If unclear: STOP and ask for clarification on ALL unclear items first

@@ -5,13 +5,13 @@ description: Stage, commit and push all code in the current branch
 Stage, commit and push all code in the current branch:
 
 1. Review all modified files and their changes
-    **DO NOT** commit and push any confidential information (such as dotenv files, API keys, database credentials, etc.) to git repository!
+    Leave confidential information (dotenv files, API keys, database credentials) out of the commit.
 2. Generate a clear, descriptive commit message summarizing the changes.
     Follow convention commit rules (eg. `fix`, `feat`, `perf`, `refactor`, `docs`, `style`, `ci`, `chore`, `build`, `test`)
     Commit title should be less than 70 characters.
     If there are new files and file changes at the same time, split them into separate commits.
     Commit body should be a summarized list of key changes.
-    NEVER automatically add AI attribution signatures like:
+    Do not add AI attribution signatures such as:
     - "🤖 Generated with [Claude Code]"
     - "Co-Authored-By: Claude noreply@anthropic.com"
     - Any AI tool attribution or signature

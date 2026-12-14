@@ -411,7 +411,7 @@ server.bindAsync(
 
 ### gRPC Benefits
 
-- **Performance:** 7-10x faster than REST (binary protocol)
+- **Performance:** Faster than REST (binary protocol)
 - **Streaming:** Bi-directional streaming
 - **Type Safety:** Strong typing via Protocol Buffers
 - **Code Generation:** Auto-generate client/server code
@@ -422,7 +422,7 @@ server.bindAsync(
 | Feature | REST | GraphQL | gRPC |
 |---------|------|---------|------|
 | **Use Case** | Public APIs, CRUD | Flexible data fetching | Microservices, performance |
-| **Performance** | Moderate | Moderate | Fastest (7-10x REST) |
+| **Performance** | Moderate | Moderate | Fastest |
 | **Caching** | HTTP caching built-in | Complex | No built-in caching |
 | **Browser Support** | Native | Native | Requires gRPC-Web |
 | **Learning Curve** | Easy | Moderate | Steep |

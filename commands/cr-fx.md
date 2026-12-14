@@ -251,17 +251,7 @@ Agent(
   FINDINGS:
   ${SECURITY_FINDINGS}
 
-  For EACH finding:
-  1. READ the file completely to understand context
-  2. Implement secure fix:
-     - Input validation: Use allowlists, escape outputs
-     - Secrets: Move to environment variables
-     - SQL: Use parameterized queries
-     - Dependencies: Update to patched versions
-  3. Write/update tests to verify and prevent regression
-  4. Document the security consideration
-
-  Output: File modified, changes made, tests added, verification"
+  Done means: each finding is fixed at its root cause, a test covers each fix, and the project's tests and linters pass for the files you touched."
 )
 ─────────────────────────────────────────────────────────────────────────
 
@@ -275,17 +265,7 @@ Agent(
   FINDINGS:
   ${PERFORMANCE_FINDINGS}
 
-  For EACH finding:
-  1. READ the file to understand the hot path
-  2. Implement optimization:
-     - N+1: Add eager loading, batch queries
-     - Caching: Add appropriate cache with invalidation
-     - Algorithms: Replace O(n²) with O(n) or O(n log n)
-     - Memory: Add cleanup, use generators for large data
-  3. Ensure optimization doesn't change correctness
-  4. Add performance test/benchmark
-
-  Output: File modified, optimization, expected improvement"
+  Done means: each finding is fixed with behavior unchanged, and you report the before/after measurement or say why you could not measure."
 )
 ─────────────────────────────────────────────────────────────────────────
 
@@ -299,18 +279,7 @@ Agent(
   FINDINGS:
   ${ARCHITECTURE_FINDINGS}
 
-  For EACH finding:
-  1. READ all related files for full context
-  2. Plan refactoring:
-     - SOLID violations: Apply appropriate principle
-     - God classes: Extract focused classes
-     - Circular deps: Introduce interfaces
-     - Layer violations: Move code to appropriate layer
-  3. Execute in small, verifiable steps
-  4. Update imports and references
-  5. Ensure all tests pass
-
-  Output: Files modified, pattern applied, tests passing"
+  Done means: each finding is resolved in small steps with behavior unchanged and the tests passing after each step."
 )
 ─────────────────────────────────────────────────────────────────────────
 
@@ -324,18 +293,7 @@ Agent(
   FINDINGS:
   ${QUALITY_FINDINGS}
 
-  For EACH finding:
-  1. READ the file to understand conventions
-  2. Apply fixes:
-     - Dead code: Remove after verifying unused
-     - DRY: Extract common code
-     - Complexity: Break into smaller functions
-     - Naming: Apply consistent naming
-     - Magic values: Extract to constants
-  3. Maintain consistency with surrounding style
-  4. Run linter to verify improvements
-
-  Output: File modified, improvement applied, linter results"
+  Done means: each finding is fixed in the style of the surrounding code and the linter passes."
 )
 ─────────────────────────────────────────────────────────────────────────
 ```
@@ -363,16 +321,7 @@ Agent(
   FIXES APPLIED:
   ${FIX_SUMMARY}
 
-  For each fix:
-  1. READ source and existing tests
-  2. Write comprehensive tests:
-     - Unit tests for each fix
-     - Edge cases and error conditions
-     - Regression tests preventing reintroduction
-  3. Use existing test patterns and fixtures
-  4. Aim for meaningful assertions
-
-  Output: Test files created/modified, coverage improvement"
+  Done means: each fix has a test that fails without it, written with the project's existing patterns and fixtures."
 )
 
 Agent(
@@ -383,13 +332,7 @@ Agent(
   CHANGES:
   ${ALL_CHANGES}
 
-  Tasks:
-  1. Update docstrings for modified functions
-  2. Update README if behavior changed
-  3. Add CHANGELOG entry for this remediation
-  4. Document any new configuration
-
-  Output: Documentation files updated"
+  Done means: docstrings, README and configuration docs match the changed behavior."
 )
 ```
 </supporting_specialists>

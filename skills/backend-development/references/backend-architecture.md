@@ -218,8 +218,6 @@ Shipping Service
 
 ## Event-Driven Architecture
 
-**Impact:** 85% organizations recognize business value
-
 ### Event Sourcing
 
 **Concept:** Store events, not current state

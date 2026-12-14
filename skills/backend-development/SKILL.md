@@ -51,15 +51,15 @@ See: `references/backend-technologies.md` for detailed comparisons
 - `backend-debugging.md` - Debugging strategies, profiling, logging, production debugging
 - `backend-mindset.md` - Problem-solving, architectural thinking, collaboration
 
-## Key Best Practices (2025)
+## Key Best Practices
 
-**Security:** Argon2id passwords, parameterized queries (98% SQL injection reduction), OAuth 2.1 + PKCE, rate limiting, security headers
+**Security:** Argon2id passwords, parameterized queries, OAuth 2.1 + PKCE, rate limiting, security headers
 
-**Performance:** Redis caching (90% DB load reduction), database indexing (30% I/O reduction), CDN (50%+ latency cut), connection pooling
+**Performance:** Redis caching, database indexing, CDN, connection pooling
 
-**Testing:** 70-20-10 pyramid (unit-integration-E2E), Vitest 50% faster than Jest, contract testing for microservices, 83% migrations fail without tests
+**Testing:** test pyramid (unit, integration, E2E), contract testing for microservices, migration tests
 
-**DevOps:** Blue-green/canary deployments, feature flags (90% fewer failures), Kubernetes 84% adoption, Prometheus/Grafana monitoring, OpenTelemetry tracing
+**DevOps:** Blue-green/canary deployments, feature flags, Prometheus/Grafana monitoring, OpenTelemetry tracing
 
 ## Quick Decision Matrix
 

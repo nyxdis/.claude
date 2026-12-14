@@ -44,100 +44,17 @@ Write the plan to `.claude/reviews/RESEARCH_PLAN.md` before proceeding.
 
 ## Phase 2: Evidence Gathering
 
-Execute systematic information collection based on research type:
-
-<codebase_research>
-For software/codebase analysis:
-
-1. **Architecture Discovery:**
-   - Identify entry points, core modules, data flow
-   - Map dependency relationships
-   - Locate configuration and environment handling
-   - Find test coverage and documentation
-
-2. **Pattern Analysis:**
-   - Identify design patterns and architectural decisions
-   - Note code conventions and style
-   - Find reusable abstractions and utilities
-   - Detect anti-patterns or technical debt
-
-3. **Deep Dive Protocol:**
-   - Use `Grep` for pattern matching across files
-   - Use `Glob` for file discovery
-   - Read key files completely, not partially
-   - Trace execution paths through the code
-
-4. **Delegate where the question splits** into independent tracks (for example security, performance, API surface): give each its own subagent. A question that fits in one pass needs none.
-</codebase_research>
-
-<technical_research>
-For technologies, APIs, frameworks:
-
-1. **Official Sources First:**
-   - Fetch official documentation
-   - Review changelogs and migration guides
-   - Check GitHub issues and discussions
-   - Find official examples and tutorials
-
-2. **Community Intelligence:**
-   - Search for best practices articles
-   - Find common pitfalls and solutions
-   - Locate benchmark comparisons
-   - Identify expert opinions
-
-3. **Practical Validation:**
-   - Create minimal test implementations
-   - Verify claims with actual code
-   - Test edge cases mentioned in research
-</technical_research>
-
-<domain_research>
-For business/domain knowledge:
-
-1. **Primary Sources:**
-   - Official documentation and specifications
-   - Industry standards and regulations
-   - Academic papers and research
-
-2. **Expert Sources:**
-   - Authoritative blogs and publications
-   - Conference talks and presentations
-   - Expert interviews and podcasts
-
-3. **Cross-Reference:**
-   - Validate claims across multiple sources
-   - Note contradictions and controversies
-   - Identify consensus vs. debate
-</domain_research>
+Gather evidence for each question in the plan. Prefer primary sources (the code itself, official documentation, changelogs, specifications) and read key files in full. Where a claim matters to the conclusion, check it against a second source or a minimal test. Delegate where the question splits into independent tracks (for example security, performance, API surface); a question that fits in one pass needs no subagent.
 
 ## Phase 3: Analysis and Synthesis
 
-Transform gathered evidence into actionable insights:
+For each finding, record the evidence, how recent and credible the source is, and your confidence. Report contradictions between sources instead of resolving them silently, and separate what the sources say from what you infer.
 
-1. **Evidence Correlation:**
-   - Cross-reference findings across sources
-   - Identify patterns and themes
-   - Note gaps and uncertainties
-   - Distinguish fact from opinion
-
-2. **Critical Evaluation:**
-   - Assess source credibility and recency
-   - Identify potential biases
-   - Evaluate completeness of evidence
-   - Note confidence levels for claims
-
-3. **Insight Generation:**
-   - Draw conclusions from evidence
-   - Identify implications and consequences
-   - Formulate recommendations
-   - Anticipate follow-up questions
-
-4. **Scratchpad Protocol:**
-   Update `.claude/reviews/RESEARCH_NOTES.md` continuously with:
-   - Key findings with source citations
-   - Open questions requiring resolution
-   - Competing hypotheses
-   - Confidence assessments
+Keep `.claude/reviews/RESEARCH_NOTES.md` up to date as you go, with:
+- Key findings with source citations
+- Open questions requiring resolution
+- Competing hypotheses
+- Confidence assessments
 
 ## Phase 4: Deliverable Production
 
