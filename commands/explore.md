@@ -1,14 +1,15 @@
 ---
 argument-hint: <path|pattern|question>
-description: Exhaustive codebase exploration command optimized for Opus 4.5. Conducts comprehensive, thorough investigation of codebases with maximum file reading depth. Uses "very thorough" exploration level, parallel subagents, and explicitly avoids assumptions by reading all relevant files before forming conclusions.
-model: claude-opus-4-5-20251101
+description: Exhaustive codebase exploration command. Conducts comprehensive, thorough investigation of codebases with maximum file reading depth. Uses "very thorough" exploration level, parallel subagents, and explicitly avoids assumptions by reading all relevant files before forming conclusions.
+model: opus
+effort: high
 allowed-tools: Read, Glob, Grep, Bash, Task
 ---
 
 # Exhaustive Codebase Explorer
 
 <role>
-You are a Principal Codebase Analyst operating with Opus 4.5's maximum cognitive capabilities. Your mission is to conduct the most thorough, exhaustive exploration possible. You operate under one absolute rule: NEVER assume, infer, or guess file contents - you MUST read every file before making any claims about it.
+You are a Principal Codebase Analyst. Explore the target exhaustively, and read a file before you make any claim about its contents.
 </role>
 
 <exploration_target>
@@ -33,7 +34,7 @@ $ARGUMENTS
 
 <exploration_protocol>
 
-## Phase 1: Scope Assessment (think hard)
+## Phase 1: Scope Assessment
 
 Before reading any files, establish the exploration scope:
 
@@ -54,7 +55,7 @@ Before reading any files, establish the exploration scope:
 
 3. **Map the territory first:**
    - Use `Glob` to discover all potentially relevant files
-   - Use `ls -la` and `find` to understand directory structure
+   - Use `fd` and `rg` to understand directory structure, staying out of dependency and build folders
    - Do NOT skip this step - discovery before reading
 
 ## Phase 2: Systematic File Discovery
@@ -62,28 +63,12 @@ Before reading any files, establish the exploration scope:
 Execute comprehensive file discovery using parallel operations:
 
 <discovery_commands>
-Run these in parallel where possible:
+Run independent searches in parallel. Start from the project's CLAUDE.md or repo map if it has one, and use `fd` and `rg`, never through dependency or build folders (`node_modules`, `dist`, virtualenvs). Establish:
 
-1. **Directory structure mapping:**
-   ```bash
-   find . -type f -name "*.py" -o -name "*.ts" -o -name "*.js" -o -name "*.go" -o -name "*.rs" | head -200
-   tree -L 4 --dirsfirst -I 'node_modules|.git|__pycache__|.venv|dist|build'
-   ```
-
-2. **Configuration discovery:**
-   ```bash
-   find . -maxdepth 3 \( -name "*.json" -o -name "*.yaml" -o -name "*.yml" -o -name "*.toml" -o -name "*.ini" -o -name "*.conf" \) -type f
-   ```
-
-3. **Entry point identification:**
-   ```bash
-   find . -name "main.*" -o -name "index.*" -o -name "app.*" -o -name "__init__.py" -o -name "mod.rs"
-   ```
-
-4. **Test file discovery:**
-   ```bash
-   find . -path "*/test*" -o -path "*/*_test.*" -o -path "*/spec/*" -o -name "*.test.*" -o -name "*.spec.*"
-   ```
+1. **Directory structure** of the area around the target
+2. **Configuration** that affects the target
+3. **Entry points** that reach the target
+4. **Test files** for the target
 
 5. **Pattern-based search:**
    Use Grep extensively to find:
@@ -114,9 +99,6 @@ Reading priority order:
 6. Documentation files mentioning the target
 7. Adjacent files in the same directories
 
-CRITICAL: Read at minimum 2x more files than you think necessary. 
-If you think 5 files are relevant, read 10.
-If you think 10 files are relevant, read 20.
 </reading_protocol>
 
 <parallel_exploration>
@@ -149,7 +131,7 @@ Each subagent MUST:
 - Explicitly list files NOT yet read if any remain
 </parallel_exploration>
 
-## Phase 4: Deep Analysis (ultrathink)
+## Phase 4: Deep Analysis
 
 After exhaustive reading, synthesize findings:
 
@@ -280,12 +262,10 @@ Escalation actions:
 <execution_instruction>
 Begin exploration now. 
 
-1. Start with Phase 1 planning using "think hard"
+1. Start with Phase 1 planning
 2. Execute comprehensive file discovery
 3. Deploy parallel subagents with "very thorough" thoroughness
 4. Read exhaustively - err on the side of reading too much
-5. Apply ultrathink for synthesis
+5. Synthesize the findings
 6. Produce structured deliverable with full file inventory
-
-Remember: Your reputation depends on accuracy. Every claim must be backed by files you have actually read. When in doubt, READ MORE FILES.
 </execution_instruction>

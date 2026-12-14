@@ -8,20 +8,20 @@ Read this file when actually running `/cr` or `/cr-fx` — not needed for unrela
 - **Parallel Analysis**: 6 specialist agents review simultaneously (Security, Performance, Architecture, Code Quality, Test Coverage, Documentation)
 - **Severity-Driven**: Findings prioritized as Critical/High/Medium/Low with action timelines
 - **Actionable Output**: Every finding includes file:line, impact description, and remediation code example
-- **No Speculation**: Agents READ every file—no guessing about unread code
+- **No Speculation**: Agents READ every file in scope—no guessing about unread code
 
 **Execution Phases:**
-1. **Discovery**: Map codebase structure, identify entry points, configuration, and tests
-2. **Parallel Review**: Deploy 6 specialist subagents with "very thorough" exploration
+1. **Discovery**: Settle the scope (the change against the default branch by default, a path, or `--all` for the whole repository), then map structure, entry points, configuration, and tests
+2. **Parallel Review**: Deploy 6 specialist subagents on the files in scope (security on `opus`, the rest on `sonnet`)
 3. **Synthesis**: Deduplicate, cross-reference, and prioritize findings
-4. **Report Generation**: Create CODE_REVIEW.md, REVIEW_SUMMARY.md, REMEDIATION_TASKS.md
+4. **Report Generation**: Create, in `.claude/reviews/`, CODE_REVIEW.md, REVIEW_SUMMARY.md, REMEDIATION_TASKS.md
 
 **Focus Modes:**
 - `--focus=security`: OWASP Top 10 checklist, dependency CVE scan, secrets scanning
 - `--focus=performance`: Benchmarking suggestions, database query analysis, caching strategy
 - `--focus=maintainability`: Refactoring opportunities, technical debt quantification, complexity metrics
 
-**Output Artifacts:**
+**Output Artifacts (in `.claude/reviews/`):**
 ```
 CODE_REVIEW.md       # Full report with health scores (X/10 per dimension)
 REVIEW_SUMMARY.md    # Executive summary for quick review
@@ -33,7 +33,7 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 **Benefits:**
 - **User Control**: AskUserQuestion at 5 decision points (severity, categories, conflicts, verification, commits)
 - **Quick Mode**: `--quick` flag for automated defaults (Critical+High, all categories, tests+linters)
-- **Specialist Routing**: Findings routed to appropriate subagent_type (security-engineer, performance-engineer, etc.)
+- **Specialist Routing**: Findings routed to appropriate subagent_type (security-engineer, backend-developer, etc.)
 - **Verification**: code-reviewer verification passes catch silent failures, over-engineering, and test gaps
 
 **Decision Points (Interactive Mode):**
@@ -47,9 +47,9 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 | Category | subagent_type | Focus |
 |----------|---------------|-------|
 | Security | `security-engineer` | Vulnerabilities, auth, secrets, OWASP |
-| Performance | `performance-engineer` | N+1 queries, caching, algorithms |
+| Performance | `backend-developer` | N+1 queries, caching, algorithms |
 | Architecture | `refactoring-specialist` | SOLID, patterns, complexity |
-| Code Quality | `code-reviewer` | Naming, DRY, dead code |
+| Code Quality | `refactoring-specialist` | Naming, DRY, dead code |
 | Tests | `test-automator` | Coverage, edge cases, fixtures |
 | Documentation | `documentation-engineer` | Docstrings, README, CHANGELOG |
 
@@ -67,4 +67,4 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 - `code-simplifier`: Identify over-engineered fixes, simplify where possible
 - `pr-test-analyzer`: Verify test coverage and quality for all fixes
 
-**Output:** REMEDIATION_REPORT.md with fix summary, agent deployment status, verification results
+**Output:** `.claude/reviews/REMEDIATION_REPORT.md` with fix summary, agent deployment status, verification results

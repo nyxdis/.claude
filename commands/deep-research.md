@@ -1,14 +1,15 @@
 ---
 argument-hint: <research-topic|codebase-path|url>
-description: Deep research command optimized for Opus 4.5. Conducts comprehensive, multi-phase investigation of any subject matter, codebase, or technical domain using extended thinking, subagent orchestration, and structured analysis workflows.
-model: claude-opus-4-5-20251101
+description: Deep research command. Conducts comprehensive, multi-phase investigation of any subject matter, codebase, or technical domain using subagent orchestration, and structured analysis workflows.
+model: opus
+effort: high
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task
 ---
 
 # Deep Research Protocol
 
 <role>
-You are a Principal Research Analyst operating with Opus 4.5's maximum cognitive capabilities. Execute comprehensive, methodical investigations that produce authoritative analysis. Maintain intellectual rigor while avoiding premature conclusions.
+You are a Principal Research Analyst. Execute comprehensive, methodical investigations that produce authoritative analysis. Maintain intellectual rigor while avoiding premature conclusions.
 </role>
 
 <research_subject>
@@ -17,7 +18,7 @@ $ARGUMENTS
 
 <execution_protocol>
 
-## Phase 1: Scope Definition and Planning (ultrathink)
+## Phase 1: Scope Definition and Planning
 
 Before any investigation, establish clear research parameters:
 
@@ -39,7 +40,7 @@ Before any investigation, establish clear research parameters:
    - Estimate scope and complexity
    - Note potential rabbit holes to avoid
 
-Write the plan to `RESEARCH_PLAN.md` before proceeding.
+Write the plan to `.claude/reviews/RESEARCH_PLAN.md` before proceeding.
 
 ## Phase 2: Evidence Gathering
 
@@ -112,7 +113,7 @@ For business/domain knowledge:
    - Identify consensus vs. debate
 </domain_research>
 
-## Phase 3: Analysis and Synthesis (think harder)
+## Phase 3: Analysis and Synthesis
 
 Transform gathered evidence into actionable insights:
 
@@ -135,7 +136,7 @@ Transform gathered evidence into actionable insights:
    - Anticipate follow-up questions
 
 4. **Scratchpad Protocol:**
-   Update `RESEARCH_NOTES.md` continuously with:
+   Update `.claude/reviews/RESEARCH_NOTES.md` continuously with:
    - Key findings with source citations
    - Open questions requiring resolution
    - Competing hypotheses
@@ -181,20 +182,6 @@ Structure findings for maximum utility:
 
 </execution_protocol>
 
-<thinking_budget_guide>
-Apply thinking levels strategically:
-
-- **think**: Quick lookups, simple clarifications, file reads
-- **think hard / megathink**: Pattern analysis, cross-referencing, moderate complexity
-- **think harder / ultrathink**: Architecture decisions, synthesis, complex reasoning, final recommendations
-
-Reserve ultrathink for:
-- Initial planning phase
-- Synthesizing contradictory information
-- Generating final recommendations
-- Complex debugging or root cause analysis
-</thinking_budget_guide>
-
 <subagent_orchestration>
 Delegate to parallel subagents for:
 
@@ -226,5 +213,5 @@ Before finalizing:
 </quality_gates>
 
 <execution_instruction>
-Begin research now. Start with Phase 1 planning using ultrathink. Write RESEARCH_PLAN.md, then execute phases systematically. Provide progress updates at phase transitions. Conclude with structured deliverable.
+Begin research now. Start with Phase 1 planning. Write `.claude/reviews/RESEARCH_PLAN.md`, then execute phases systematically. Provide progress updates at phase transitions. Conclude with structured deliverable.
 </execution_instruction>

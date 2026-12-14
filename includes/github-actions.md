@@ -67,7 +67,7 @@ act -s GITHUB_TOKEN=[token]         # Pass secrets
 Before specifying ANY action version, verify using the discovery protocol:
 
 1. **Use context7 MCP** (if available) for authoritative docs
-2. **Use WebSearch**: `"actions/[name] latest version 2025"`
+2. **Use WebSearch**: `"actions/[name] latest version <current year>"`
 3. **Verify at source**: `github.com/actions/[name]/releases`
 
 ### Common Actions Discovery

@@ -250,10 +250,10 @@ Closes #123
 
 ## Common Git Operations
 
-### Sync with Main (Rebase)
+### Sync with the default branch (Rebase)
 ```bash
 git fetch origin
-git rebase origin/main
+git rebase origin/<default-branch>
 # Resolve conflicts if any
 git push --force-with-lease
 ```

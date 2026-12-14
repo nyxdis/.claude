@@ -5,7 +5,7 @@ argument-hint: [to-branch] [from-branch]
 
 ## Variables
 
-TO_BRANCH: $1 (defaults to `main`)
+TO_BRANCH: $1 (defaults to the repository default branch, from `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`)
 FROM_BRANCH: $2 (defaults to current branch)
 
 ## Workflow

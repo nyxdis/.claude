@@ -1,7 +1,7 @@
 ---
 argument-hint: [CODE_REVIEW.md|--quick|--severity=critical|--category=security]
 description: Interactive remediation of code review findings using parallel specialist agents. Elicits user input at key decision points (use --quick to skip prompts), deploys domain specialists, and verifies with code-reviewer verification.
-model: claude-opus-4-5-20251101
+model: opus
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, TodoRead, TodoWrite, AskUserQuestion
 ---
 
@@ -63,9 +63,9 @@ Quick mode can be combined with explicit flags:
 | Finding Category | subagent_type | Domain |
 |------------------|---------------|--------|
 | SECURITY | `security-engineer` | Vulnerabilities, auth, secrets, OWASP |
-| PERFORMANCE | `performance-engineer` | N+1 queries, caching, algorithms |
+| PERFORMANCE | `backend-developer` (`database-optimizer` for query findings, `frontend-developer` for UI findings) | N+1 queries, caching, algorithms |
 | ARCHITECTURE | `refactoring-specialist` | SOLID, patterns, complexity |
-| CODE_QUALITY | `code-reviewer` | Naming, DRY, dead code |
+| CODE_QUALITY | `refactoring-specialist` | Naming, DRY, dead code |
 | TEST_COVERAGE | `test-automator` | Unit tests, edge cases, integration |
 | DOCUMENTATION | `documentation-engineer` | Docstrings, README, API docs |
 
@@ -116,9 +116,9 @@ AskUserQuestion(
       "multiSelect": true,
       "options": [
         {"label": "Security ([N] findings)", "description": "Deploy security-engineer for vulnerabilities, auth, secrets"},
-        {"label": "Performance ([N] findings)", "description": "Deploy performance-engineer for N+1, caching, algorithms"},
+        {"label": "Performance ([N] findings)", "description": "Deploy a coding specialist for N+1, caching, algorithms"},
         {"label": "Architecture ([N] findings)", "description": "Deploy refactoring-specialist for SOLID, patterns"},
-        {"label": "Code Quality ([N] findings)", "description": "Deploy code-reviewer for naming, DRY, complexity"}
+        {"label": "Code Quality ([N] findings)", "description": "Deploy refactoring-specialist for naming, DRY, complexity"}
       ]
     }
   ]
@@ -195,7 +195,7 @@ AskUserQuestion(
 
 ```bash
 # Find review artifacts
-find . -name "CODE_REVIEW.md" -o -name "REMEDIATION_TASKS.md" 2>/dev/null
+ls .claude/reviews/CODE_REVIEW.md .claude/reviews/REMEDIATION_TASKS.md 2>/dev/null
 ```
 
 **Parse findings by category for agent routing:**
@@ -270,7 +270,7 @@ Task(
 When PERFORMANCE findings selected:
 ─────────────────────────────────────────────────────────────────────────
 Task(
-  subagent_type="performance-engineer",
+  subagent_type="backend-developer",
   description="Remediate performance findings",
   prompt="You are fixing performance issues from a code review.
 
@@ -319,7 +319,7 @@ Task(
 When CODE_QUALITY findings selected:
 ─────────────────────────────────────────────────────────────────────────
 Task(
-  subagent_type="code-reviewer",
+  subagent_type="refactoring-specialist",
   description="Remediate quality findings",
   prompt="You are fixing code quality issues from a code review.
 
@@ -462,23 +462,10 @@ Task(
 ```
 
 ### Quick Verification
-Skip code-reviewer verification, run only automated checks:
-
-```bash
-# Run tests
-pytest -v || npm test || go test ./...
-
-# Run linters
-ruff check . || eslint . || golangci-lint run
-
-# Run type checker
-mypy . || tsc --noEmit
-```
+Skip code-reviewer verification and run the project's own test, lint and typecheck commands (from its CLAUDE.md, README or package scripts), scoped to the changed projects where the project supports that. Never run a suite the project marks as live or destructive.
 
 ### Tests Only
-```bash
-pytest -v || npm test || go test ./...
-```
+Run only the project's own unit-test command, under the same rule.
 </verification_layer>
 
 ## Phase 6: Final Actions
@@ -495,7 +482,7 @@ Based on user selection:
 <report_generation>
 ## Remediation Report
 
-Generate REMEDIATION_REPORT.md with:
+Generate `.claude/reviews/REMEDIATION_REPORT.md` with:
 
 ```markdown
 # Remediation Report
@@ -519,9 +506,8 @@ Generate REMEDIATION_REPORT.md with:
 | Agent | Findings | Status |
 |-------|----------|--------|
 | security-engineer | [N] | ✅ |
-| performance-engineer | [N] | ✅ |
+| backend-developer | [N] | ✅ |
 | refactoring-specialist | [N] | ✅ |
-| code-reviewer | [N] | ✅ |
 | test-automator | [N] | ✅ |
 | documentation-engineer | [N] | ✅ |
 
@@ -556,7 +542,7 @@ git branch --show-current
 ```
 
 ### Step 2: Load Findings
-Locate and parse CODE_REVIEW.md or REMEDIATION_TASKS.md
+Locate and parse CODE_REVIEW.md or REMEDIATION_TASKS.md in `.claude/reviews/`
 
 ### Step 3: Present Summary & Elicit Input
 
@@ -597,7 +583,7 @@ Launch test-automator and documentation-engineer
 2. Execute selected commit approach
 
 ### Step 9: Generate Report
-Generate REMEDIATION_REPORT.md (both modes)
+Generate `.claude/reviews/REMEDIATION_REPORT.md` (both modes)
 
 ---
 
@@ -625,15 +611,15 @@ Proceeding with remediation...
 
 Begin by:
 1. Running pre-flight checks (git status, branch)
-2. Locating review artifacts (CODE_REVIEW.md, REMEDIATION_TASKS.md)
+2. Locating review artifacts in `.claude/reviews/` (CODE_REVIEW.md, REMEDIATION_TASKS.md)
 3. Parsing findings into category/severity summary table
 4. Using **AskUserQuestion** to confirm scope before proceeding
 
-Start with: "Let me verify the environment and load the code review findings..."
+
 
 ### If No Review Artifacts Found (Both Modes)
 
-"I couldn't find CODE_REVIEW.md or REMEDIATION_TASKS.md. Please either:
+"I couldn't find CODE_REVIEW.md or REMEDIATION_TASKS.md in `.claude/reviews/`. Please either:
 - Run `/cr` first to generate a code review
 - Specify the path to your review file: `/cr-fx path/to/CODE_REVIEW.md`"
 </execution_instruction>
