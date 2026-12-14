@@ -419,7 +419,7 @@ Result: Slower than 5 agents with 3 URLs each
 
 **Solution:**
 ```
-Max 7 agents per batch
+At most 5 agents per batch
 Group URLs sensibly
 Use phases for large sets
 ```

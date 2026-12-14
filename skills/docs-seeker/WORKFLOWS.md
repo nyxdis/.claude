@@ -377,7 +377,7 @@ Agent 3: Guides (best-practices.md, troubleshooting.md)
 
 **Problem**: Launching 15 agents at once
 **Impact**: Slow, overwhelming, hard to track
-**Solution**: Max 7 agents per batch, use phases for large sets
+**Solution**: At most 5 agents per batch, use phases for large sets
 
 ### Pitfall 2: Unbalanced Workload
 
