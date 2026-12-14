@@ -38,7 +38,7 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 
 **Decision Points (Interactive Mode):**
 1. **Severity Filter**: Which severities to address (Critical/High/Medium/Low)
-2. **Category Selection**: Which finding types (Security/Performance/Architecture/Quality)
+2. **Category Selection**: Which finding types (Security/Performance/Architecture/Quality). Test Coverage and Documentation findings are handled by the supporting specialists when present
 3. **Conflict Resolution**: How to handle fixes targeting same files (Sequential/Combined/Manual)
 4. **Verification Depth**: Full (code-reviewer passes) / Quick (tests+linters) / Tests only / Skip
 5. **Commit Strategy**: Review First / Single Commit / Separate Commits per category
@@ -62,9 +62,9 @@ REMEDIATION_TASKS.md # Actionable checklist by priority
 /cr-fx --quick --severity=critical --category=security
 ```
 
-**Verification Agents (all `code-reviewer`, different prompts):**
-- `silent-failure-hunter`: Detect error swallowing and inadequate exception handling
-- `code-simplifier`: Identify over-engineered fixes, simplify where possible
-- `pr-test-analyzer`: Verify test coverage and quality for all fixes
+**Verification passes (all `code-reviewer`, different prompts):**
+- Silent failures: detect error swallowing and inadequate exception handling
+- Simplification: identify over-engineered fixes, simplify where possible
+- Test quality: verify test coverage and quality for all fixes
 
 **Output:** `.claude/reviews/REMEDIATION_REPORT.md` with fix summary, agent deployment status, verification results

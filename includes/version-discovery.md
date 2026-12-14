@@ -7,7 +7,7 @@ Your knowledge of library, tool, and GitHub Action versions is often outdated. N
 
 ## How to check (in order)
 
-1. **Local CLI**: `npm view <pkg> version`, `pip index versions <pkg>`, `go list -m -versions <module>`
+1. **Local CLI**: `pnpm view <pkg> version`, `go list -m -versions <module>` (for Python packages, use the PyPI endpoint in step 2)
 2. **Registry APIs** (WebFetch/curl): `https://registry.npmjs.org/<pkg>/latest`, `https://pypi.org/pypi/<pkg>/json`, `https://api.github.com/repos/<owner>/<repo>/releases/latest`
 3. **WebSearch** with the current year, or the project's official docs, when the above don't apply
 

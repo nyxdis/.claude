@@ -1,7 +1,9 @@
 # React/TypeScript Environment Standards
 
+Follow the conventions a project already has. The standards below apply where it has none, and to projects you set up.
+
 ## Specialist Agents
-Leverage specialized agents from `~/.claude/agents/` for React/TypeScript work:
+Specialists for React/TypeScript work, when a piece is worth delegating (see "Planner and coders" in CLAUDE.md):
 
 | Agent | Category | Use For |
 |-------|----------|---------|
@@ -12,28 +14,11 @@ Leverage specialized agents from `~/.claude/agents/` for React/TypeScript work:
 | `nextjs-developer` | 02-language-specialists | Next.js apps, SSR, API routes |
 
 ## Runtime & Package Management
-- **Node.js**: 24 LTS (Krypton) or 22 LTS (Jod)
+- **Node.js**: current LTS; 24 is the minimum for new projects (check with version discovery before pinning)
 - **Package manager**: pnpm 11+ (NOT npm or yarn)
-- **TypeScript**: 5.9+ with strict mode (TS 7.0 beta available with 10x speed)
-
-### pnpm Commands
-```bash
-# Project setup
-pnpm create vite@latest my-app --template react-ts
-pnpm install
-
-# Dependencies
-pnpm add <package>            # Add dependency
-pnpm add -D <package>         # Add dev dependency
-pnpm remove <package>         # Remove dependency
-pnpm update                   # Update all packages
-
-# Running
-pnpm dev                      # Development server
-pnpm build                    # Production build
-pnpm test                     # Run tests
-pnpm lint                     # Run linter
-```
+- **TypeScript**: 5.9+ with strict mode
+- **New project**: `pnpm create vite@latest my-app --template react-ts`
+- **Scripts**: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm lint`
 
 ## TypeScript Configuration (v5.9+, Strict)
 ```json
@@ -105,10 +90,10 @@ export default tseslint.config(
 ```
 
 ## State Management: TanStack Query (v5.90+)
-```typescript
-// src/lib/query-client.ts
-import { QueryClient } from '@tanstack/react-query';
 
+Server state goes through TanStack Query, with one client in `src/lib/query-client.ts`:
+
+```typescript
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -119,58 +104,31 @@ export const queryClient = new QueryClient({
     },
   },
 });
-
-// Usage in components
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-
-function useUser(userId: string) {
-  return useQuery({
-    queryKey: ['user', userId],
-    queryFn: () => fetchUser(userId),
-    enabled: Boolean(userId),
-  });
-}
-
-function useUpdateUser() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: updateUser,
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['user', data.id] });
-    },
-  });
-}
 ```
 
+- Wrap each query and mutation in a custom hook (`useUser(userId)`, `useUpdateUser()`).
+- Query keys are arrays starting with the resource name: `['user', userId]`.
+- A mutation invalidates the keys it affects in `onSuccess`.
+
 ## Styling: Tailwind CSS (v4.0+)
+
+Tailwind v4 is configured in CSS (`src/index.css`), with the theme as CSS variables:
+
 ```css
-/* src/index.css - Tailwind v4 uses CSS-first configuration */
 @import "tailwindcss";
 
-/* Custom theme configuration via CSS variables */
 @theme {
   --color-brand: #3b82f6;
   --font-display: "Inter", sans-serif;
 }
 ```
 
-### Tailwind Patterns
-```tsx
-// Use cn() utility for conditional classes
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+Combine conditional classes with a `cn()` helper in `src/lib/utils.ts`:
 
+```ts
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
-// Usage
-<button className={cn(
-  'px-4 py-2 rounded-md font-medium',
-  variant === 'primary' && 'bg-blue-600 text-white',
-  variant === 'secondary' && 'bg-gray-200 text-gray-900',
-  disabled && 'opacity-50 cursor-not-allowed'
-)} />
 ```
 
 ## Testing: Vitest (v4.0+) + React Testing Library + Playwright (v1.57+)
@@ -195,45 +153,15 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html'],
       exclude: ['node_modules/', 'src/test/'],
-      thresholds: { lines: 80, branches: 80 },
+      thresholds: { lines: 80, branches: 75 },
     },
   },
 });
 ```
 
-### Test Setup
-```typescript
-// src/test/setup.ts
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+`src/test/setup.ts` imports `@testing-library/jest-dom/vitest` and calls `cleanup()` in `afterEach`.
 
-afterEach(() => {
-  cleanup();
-});
-```
-
-### Component Test Pattern
-```typescript
-// src/components/Button.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { Button } from './Button';
-
-describe('Button', () => {
-  it('calls onClick when clicked', async () => {
-    const user = userEvent.setup();
-    const handleClick = vi.fn();
-
-    render(<Button onClick={handleClick}>Click me</Button>);
-
-    await user.click(screen.getByRole('button', { name: /click me/i }));
-
-    expect(handleClick).toHaveBeenCalledOnce();
-  });
-});
-```
+Component tests sit next to the component (`Button.test.tsx`), find elements by role and accessible name, and drive them with `userEvent.setup()`.
 
 ### Playwright E2E Configuration (v1.57+)
 ```typescript
@@ -273,7 +201,6 @@ project-root/
 ├── vite.config.ts
 ├── vitest.config.ts
 ├── playwright.config.ts
-├── tailwind.config.js
 ├── eslint.config.js
 ├── public/
 ├── e2e/                      # Playwright tests
@@ -306,88 +233,8 @@ project-root/
 
 ## Component Patterns
 
-### Functional Component with Props
-```tsx
-interface ButtonProps {
-  variant?: 'primary' | 'secondary';
-  size?: 'sm' | 'md' | 'lg';
-  disabled?: boolean;
-  children: React.ReactNode;
-  onClick?: () => void;
-}
-
-export function Button({
-  variant = 'primary',
-  size = 'md',
-  disabled = false,
-  children,
-  onClick,
-}: ButtonProps) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        'rounded-md font-medium transition-colors',
-        sizeStyles[size],
-        variantStyles[variant],
-        disabled && 'opacity-50 cursor-not-allowed'
-      )}
-    >
-      {children}
-    </button>
-  );
-}
-```
-
-### Custom Hook Pattern
-```tsx
-import { useState, useCallback } from 'react';
-
-export function useToggle(initialValue = false) {
-  const [value, setValue] = useState(initialValue);
-
-  const toggle = useCallback(() => setValue((v) => !v), []);
-  const setTrue = useCallback(() => setValue(true), []);
-  const setFalse = useCallback(() => setValue(false), []);
-
-  return { value, toggle, setTrue, setFalse } as const;
-}
-```
-
-### Suspense + Error Boundary Pattern
-```tsx
-import { Suspense } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
-
-function App() {
-  return (
-    <ErrorBoundary fallback={<ErrorFallback />}>
-      <Suspense fallback={<LoadingSkeleton />}>
-        <UserProfile />
-      </Suspense>
-    </ErrorBoundary>
-  );
-}
-
-// With TanStack Query suspense
-function UserProfile() {
-  const { data } = useSuspenseQuery({
-    queryKey: ['user'],
-    queryFn: fetchUser,
-  });
-
-  return <div>{data.name}</div>;
-}
-```
-
-## Barrel Exports
-```typescript
-// src/components/Button/index.ts
-export { Button } from './Button';
-export type { ButtonProps } from './Button';
-
-// Usage
-import { Button } from '@/components/Button';
-```
+- Function components with named exports and a typed `<Name>Props` interface; defaults go in the parameter destructuring.
+- Variants and sizes are string-literal union props, mapped to classes and combined with `cn()`.
+- Shared stateful logic goes into a `use...` hook in `src/hooks/` (feature-specific ones in the feature's `hooks/`).
+- Loading and error states: `Suspense` inside an `ErrorBoundary` (`react-error-boundary`), with `useSuspenseQuery` in the component that reads the data.
+- Each component folder has an `index.ts` that re-exports the component and its props type, so imports read `@/components/Button`.

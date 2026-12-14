@@ -1,7 +1,7 @@
 # Git & Version Control Standards
 
 ## Specialist Agents
-Leverage specialized agents from `~/.claude/agents/` for version control work:
+Specialists for version control work, when a piece is worth delegating (see "Planner and coders" in CLAUDE.md):
 
 | Agent | Category | Use For |
 |-------|----------|---------|
@@ -173,7 +173,7 @@ git config --global commit.gpgsign true
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: vX  # Discover current version
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -185,7 +185,7 @@ repos:
       - id: detect-private-key
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.10.0
+    rev: vX  # Discover current version
     hooks:
       - id: commitizen
         stages: [commit-msg]

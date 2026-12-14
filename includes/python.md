@@ -1,7 +1,7 @@
 # Python Environment Standards
 
 ## Specialist Agents
-Leverage specialized agents from `~/.claude/agents/` for Python work:
+Specialists for Python work, when a piece is worth delegating (see "Planner and coders" in CLAUDE.md):
 
 | Agent | Category | Use For |
 |-------|----------|---------|
@@ -132,14 +132,9 @@ filterwarnings = ["error"]
 required_plugins = ["pytest-cov", "pytest-asyncio"]
 ```
 
-### Recommended pytest Plugins (Dec 2025)
+### Recommended pytest Plugins
 ```bash
-# Core testing (requires Python >=3.10)
-uv add --dev pytest              # v9.0.1
-uv add --dev pytest-cov          # v7.0.0
-uv add --dev pytest-asyncio      # v1.3.0
-uv add --dev pytest-mock         # v3.15.1
-uv add --dev hypothesis          # v6.148+ (requires Python >=3.10.2)
+uv add --dev pytest pytest-cov pytest-asyncio pytest-mock hypothesis
 ```
 
 ### Coverage Configuration
