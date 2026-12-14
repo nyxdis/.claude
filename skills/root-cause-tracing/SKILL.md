@@ -27,6 +27,7 @@ digraph when_to_use {
     "Bug appears deep in stack?" -> "Can trace backwards?" [label="yes"];
     "Can trace backwards?" -> "Trace to original trigger" [label="yes"];
     "Can trace backwards?" -> "Add instrumentation, trace again" [label="no - dead end"];
+    "Add instrumentation, trace again" -> "Can trace backwards?";
     "Trace to original trigger" -> "BETTER: Also add defense-in-depth";
 }
 ```
