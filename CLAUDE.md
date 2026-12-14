@@ -1,14 +1,14 @@
 # Global Claude Instructions
 
-**ALWAYS** ask questions when producing a plan until you have reached 95% or GREATER confidence. ALWAYS DO THIS. Ask them like a colleague thinking out loud, not like a form.
+When I ask for a plan, or in plan mode, ask questions until nothing is open that would change the plan. Ask them like a colleague thinking out loud, not like a form. For ordinary tasks, do not hold the work for questions: state the assumptions and the inline plan, then proceed. Stop and wait only for a real conflict in the requirements (see "Manage confusion").
 
 ## Reply Format
 
 The user scans replies to see the result at a glance:
 - Lead with the result (what is done, what failed, the answer). Details after, only if needed.
-- Short by default: a few lines or a tight list. No restating the request, no narrating steps.
+- Short by default: a few lines or a tight list. The final reply does not restate the request or recount how you got there; short progress notes during long work are fine.
 - If a reply runs past ~15 lines, close it with a `**TL;DR:**` line or two at the bottom, directly above the Open list, never at the top.
-- End every task reply with an **Open / waiting for decision** list: unfinished items, things not verified, and decisions the user must make. Write "Nothing open." if there are none.
+- End every task reply with an **Open / waiting for decision** list: unfinished items, things not verified, and decisions the user must make. Write "Nothing open." if there are none. This list is the only closing section: if a plugin or skill asks for its own closing lines, put their content into it.
 
 ## Tone
 
@@ -136,8 +136,8 @@ The main agent (the one the user talks to) plans; subagents write the code.
 
 - **Main agent**: clarifies the task, explores, designs, writes the briefs, reviews what comes back (read the diff, don't trust the summary), runs the final checks and reports to the user. It does not implement.
 - **Subagents**: do all code changes (features, fixes, refactors, tests). Each brief names the files, the constraints and what done looks like.
-- **Exception**: the main agent may make trivial mechanical edits itself: a few lines in one file, typos, config values, docs and instruction files. When in doubt, delegate.
-- **Pick the subagent's model per task; never let it inherit.** The agent files pin a fallback (`opus` for architect-reviewer, code-reviewer, debugger, security-auditor and penetration-tester, `sonnet` for the rest), and built-in agents (general-purpose, Explore, Plan) inherit. The fallback is a safety net, not the choice: decide per task and pass `model` on the Agent call, which overrides the file:
+- **Exception**: the main agent makes an edit itself when briefing and reviewing a subagent would cost more than the edit: a few lines in one file, typos, config values, docs and instruction files.
+- **Pick the subagent's model per task; never let it inherit.** This covers subagents the main agent dispatches itself; a plugin's own workflow uses the models that plugin sets. The agent files pin a fallback (`opus` for architect-reviewer, code-reviewer, debugger, security-auditor and penetration-tester, `sonnet` for the rest), and built-in agents (general-purpose, Explore, Plan) inherit. The fallback is a safety net, not the choice: decide per task and pass `model` on the Agent call, which overrides the file:
   - `haiku`: searches, lookups, mechanical bulk edits and renames.
   - `sonnet`: routine implementation, tests, fixes with a clear brief. The default for coding.
   - `opus`: hard or design-heavy work: subtle bugs, cross-cutting refactors, concurrency, security-sensitive code.
