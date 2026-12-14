@@ -15,10 +15,10 @@ Full specialist roster for `~/.claude/agents/`, for use when routing work to a s
 | `08-business-product` | technical-writer |
 | `10-research-analysis` | research-analyst |
 
-## Parallel Execution Rules
+## Routing and Parallel Execution
 - **When to parallelize**: Launch multiple specialists simultaneously only when tasks are independent (no output dependencies) AND the work is large enough that the token cost of multiple agents is worth it.
 - **Specialist matching**: Route work to the most domain-appropriate agent from `~/.claude/agents/`.
-- **Dependency awareness**: Only serialize when one agent's output informs another's parameters.
+- **Dependency awareness**: Serialize whenever one agent's output feeds another or two agents would edit the same files.
 - **Consolidation**: Synthesize parallel agent results into a unified response.
 
 ## Example Patterns

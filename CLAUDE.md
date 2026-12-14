@@ -142,7 +142,7 @@ The main agent (the one the user talks to) owns the plan, the briefs, the review
   - `opus`: hard or design-heavy work: subtle bugs, cross-cutting refactors, concurrency, security-sensitive code.
   - `fable`: only when a task needs the planner's level of reasoning and can't be split further. Say why in one line.
 
-**Default to one coding subagent at a time.** Only fan out to multiple parallel specialists when the task is genuinely large AND cleanly decomposes into independent domains with no output dependencies (e.g. a multi-service feature touching frontend, backend, and security review at once); serialize whenever one agent's output feeds another. Routine or single-domain work should not reflexively spin up multiple agents — it spends tokens without buying speed.
+**Parallel coding subagents.** Run coding subagents in parallel when the pieces touch different files, none needs another's output, and each is big enough to repay its start-up reading (e.g. a multi-service feature touching frontend, backend, and security review at once). Serialize when one agent's output feeds another, and don't split routine or single-domain work: it spends tokens without buying speed.
 
 ## API Response Validation
 
