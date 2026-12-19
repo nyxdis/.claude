@@ -95,8 +95,8 @@ Never use `pip3` (shimmed to error) or bare `python3` for installs (a uv-managed
 
 ## Tooling Preferences
 
-- **Search**: use `fd` instead of `find` and `rg` instead of `grep`. Tell subagents (Explore etc.) to do the same.
-- **Find/replace in files**: use `sd` (`sd 'find' 'replace' file...`, `-F` for literals), never `sed` (BSD sed keeps failing on `-i` and escaping here). For multi-line or structural edits use the Edit tool.
+- **Search**: prefer `fd` and `rg` where they help: searching a repo (they skip ignored and dependency folders) or a large tree. `find` and `grep` are fine where there is no benefit: filtering a pipe, a single file, a remote host.
+- **Find/replace in files**: prefer `sd` (`sd 'find' 'replace' file...`, `-F` for literals) for in-place edits, where BSD `sed -i` and its escaping keep failing here. `sed` is fine for reading (`sed -n`), in pipes and on remote hosts. For multi-line or structural edits use the Edit tool.
 - **Shell is zsh, not bash: no word splitting.** An unquoted `$VAR` holding several words or paths reaches the command as ONE argument (symptoms: "No files matching the pattern", `Invalid package name: "foo version deps"`). Before running any Bash command that expands a variable into several args, check this. Pass args literally, use an array (`a=(x y); cmd "${a[@]}"`), or force splitting with `${=VAR}`; in loops, iterate over the words themselves (`for p in a b c`), never over strings like `"pkg field1 field2"`. A word starting with `=` triggers zsh's `=cmd` expansion (`echo ====` fails with "=== not found"), so quote separators. In worktree-isolated sessions the harness also refuses variables where an option could stand (`rg ... $S/file`, `git -C .`): use literal paths there.
 - **Waiting**: never start a Bash command with `sleep N; …` (the harness blocks it). Wait on a condition with Monitor and an until-loop, or run the command in the background.
 - **Node/TS**: write `pnpm exec <bin>`, never `npx <bin>`, in READMEs, usage examples and scripts, even if sibling scripts use `npx`. Run new standalone TypeScript scripts with `pnpm exec tsx`, not `ts-node` (leave existing scripts' docs alone unless asked).
